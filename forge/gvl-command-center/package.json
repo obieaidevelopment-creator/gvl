@@ -1,0 +1,17 @@
+{
+  "name": "gvl-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GVL Command Center — custom Forge app (executive dashboard for consolidated UGVL).",
+  "scripts": {
+    "test": "vitest run && node --test \"test/**/*.test.mjs\"",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@forge/api": "^4.1.1",
+    "@forge/resolver": "^1.6.6"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.9"
+  }
+}

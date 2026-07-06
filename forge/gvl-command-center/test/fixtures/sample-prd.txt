@@ -1,0 +1,20 @@
+PRD
+Bulk CVI Create
+Overview
+Objective
+Enable veterinary clinics to create multiple CVIs simultaneously by importing spreadsheet data.
+Problem Statement
+Sugarcreek Veterinary Clinic performs all CVI work on paper and needs a scalable digital path.
+Functional Requirements
+Import Template
+GVL must provide a downloadable import template specifying required and optional fields.
+File Upload & Validation
+System must accept CSV file upload.
+Validation must surface row-level errors clearly.
+Import Status & Error Reporting
+* System must display a clear loading state during import.
+Non-Functional Requirements
+Performance: Import of a 600-row file must complete in 15 minutes.
+Auditability: Each imported CVI must log the import source, timestamp, and user.
+Out of Scope
+General availability to all customers.

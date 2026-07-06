@@ -1,0 +1,184 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .grid{display:grid;grid-template-columns:1fr 1fr}
+  .pane{padding:20px;display:flex;flex-direction:column;gap:14px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;margin-bottom:2px}
+
+  /* Themes */
+  .light{background:#fff;color:#172b4d}
+  .dark{background:#1d2125;color:#c7d1db}
+
+  /* Card shell */
+  .card{border-radius:12px;padding:16px}
+  .light .card{background:#fff;border:1px solid #dfe1e6}
+  .dark  .card{background:#1d2125;border:1px solid #2c333a}
+
+  /* Card header */
+  .card-title{margin:0;font-size:14px;font-weight:600}
+  .light .card-title{color:#172b4d}
+  .dark  .card-title{color:#c7d1db}
+
+  .card-caption{font-size:11.5px;margin-top:2px}
+  .light .card-caption{color:#626f86}
+  .dark  .card-caption{color:#8c9bab}
+
+  .card-header{display:flex;justify-content:space-between;align-items:flex-start}
+  .card-body{margin-top:12px}
+
+  /* ── State: Ready (placeholder chart) ── */
+  .chart-placeholder{border-radius:6px;height:120px;display:flex;align-items:flex-end;gap:6px;padding:0 4px}
+  .light .chart-placeholder{background:#f7f8f9}
+  .dark  .chart-placeholder{background:#22272b}
+
+  .bar{border-radius:3px 3px 0 0;flex:1}
+  .light .b1{background:#0c66e4;height:70%}
+  .light .b2{background:#22a06b;height:90%}
+  .light .b3{background:#8250df;height:55%}
+  .light .b4{background:#0c66e4;height:80%}
+  .light .b5{background:#22a06b;height:65%}
+  .light .b6{background:#8250df;height:45%}
+  .dark  .b1{background:#579dff;height:70%}
+  .dark  .b2{background:#4bce97;height:90%}
+  .dark  .b3{background:#bc8cff;height:55%}
+  .dark  .b4{background:#579dff;height:80%}
+  .dark  .b5{background:#4bce97;height:65%}
+  .dark  .b6{background:#bc8cff;height:45%}
+
+  /* ── State: Empty ── */
+  .empty-state{font-size:13px;padding:12px 0}
+  .light .empty-state{color:#626f86}
+  .dark  .empty-state{color:#8c9bab}
+
+  /* ── State: Error ── */
+  .error-state{font-size:13px;padding:12px 0;display:flex;align-items:center;gap:8px}
+  .light .error-state{color:#c9372c}
+  .dark  .error-state{color:#f87168}
+
+  .retry-btn{font-size:12px;cursor:pointer;border-radius:6px;padding:2px 8px}
+  .light .retry-btn{color:#172b4d;background:transparent;border:1px solid #dfe1e6}
+  .dark  .retry-btn{color:#c7d1db;background:transparent;border:1px solid #2c333a}
+
+  /* State labels */
+  .state-tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;border-radius:4px;padding:1px 5px;margin-bottom:8px}
+  .light .state-tag{background:#f7f8f9;color:#626f86;border:1px solid #dfe1e6}
+  .dark  .state-tag{background:#22272b;color:#8c9bab;border:1px solid #2c333a}
+</style></head><body>
+
+<div class="grid">
+
+  <!-- ══ LIGHT ══ -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+
+    <!-- 1. Ready state -->
+    <div class="card">
+      <div class="state-tag">Ready</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-placeholder">
+          <div class="bar b1"></div>
+          <div class="bar b2"></div>
+          <div class="bar b3"></div>
+          <div class="bar b4"></div>
+          <div class="bar b5"></div>
+          <div class="bar b6"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Empty state -->
+    <div class="card">
+      <div class="state-tag">Empty</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="empty-state">No data available for this period.</div>
+      </div>
+    </div>
+
+    <!-- 3. Error state -->
+    <div class="card">
+      <div class="state-tag">Error</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="error-state">
+          <span>Failed to load data.</span>
+          <button class="retry-btn">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DARK ══ -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+
+    <!-- 1. Ready state -->
+    <div class="card">
+      <div class="state-tag">Ready</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-placeholder">
+          <div class="bar b1"></div>
+          <div class="bar b2"></div>
+          <div class="bar b3"></div>
+          <div class="bar b4"></div>
+          <div class="bar b5"></div>
+          <div class="bar b6"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Empty state -->
+    <div class="card">
+      <div class="state-tag">Empty</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="empty-state">No data available for this period.</div>
+      </div>
+    </div>
+
+    <!-- 3. Error state -->
+    <div class="card">
+      <div class="state-tag">Error</div>
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Velocity Trend</h3>
+          <div class="card-caption">Last 6 sprints · story points</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="error-state">
+          <span>Failed to load data.</span>
+          <button class="retry-btn">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></body></html>

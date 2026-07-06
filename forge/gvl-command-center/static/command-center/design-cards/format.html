@@ -1,0 +1,94 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>formatValue · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid}
+  td{padding:9px 10px;border-bottom:1px solid;vertical-align:top;line-height:1.4}
+  .pane--light th,.pane--light td{border-color:#dfe1e6;color:#172b4d}
+  .pane--dark th,.pane--dark td{border-color:#2c333a;color:#c7d1db}
+  .pane--light th{color:#626f86}
+  .pane--dark th{color:#8c9bab}
+  .code{font-family:'SF Mono',Consolas,monospace;font-size:11.5px;background:#f4f5f7;border-radius:3px;padding:1px 5px}
+  .pane--dark .code{background:#2c333a;color:#c7d1db}
+  .output{font-weight:800;font-size:15px}
+  .pane--light .output{color:#172b4d}
+  .pane--dark .output{color:#c7d1db}
+  .dash{font-weight:800;font-size:15px;color:#626f86}
+  .pane--dark .dash{color:#8c9bab}
+  tr:last-child td{border-bottom:none}
+  .divider{width:1px;background:#dfe1e6}
+  .pane--dark + .divider{background:#2c333a}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>formatValue(value, opts)</span>
+  5.1 · Canonical number formatter — all values pass through this before display
+</div>
+<div class="panes">
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Options</th>
+          <th>Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="code">1500</span></td><td><span class="code">{abbreviate:true}</span></td><td><span class="output">1.5k</span></td></tr>
+        <tr><td><span class="code">2300000</span></td><td><span class="code">{abbreviate:true}</span></td><td><span class="output">2.3M</span></td></tr>
+        <tr><td><span class="code">92.3</span></td><td><span class="code">{percent:true,decimals:1}</span></td><td><span class="output">92.3%</span></td></tr>
+        <tr><td><span class="code">1200</span></td><td><span class="code">{prefix:'$',abbreviate:true}</span></td><td><span class="output">$1.2k</span></td></tr>
+        <tr><td><span class="code">42.5678</span></td><td><span class="code">{decimals:2}</span></td><td><span class="output">42.57</span></td></tr>
+        <tr><td><span class="code">0.5</span></td><td><span class="code">{suffix:'pts'}</span></td><td><span class="output">0.5 pts</span></td></tr>
+        <tr><td><span class="code">3000000</span></td><td><span class="code">{abbreviate:true,prefix:'$'}</span></td><td><span class="output">$3M</span></td></tr>
+        <tr><td><span class="code">Infinity</span></td><td><span class="code">{}</span></td><td><span class="dash">—</span></td></tr>
+        <tr><td><span class="code">NaN</span></td><td><span class="code">{}</span></td><td><span class="dash">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Options</th>
+          <th>Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="code">1500</span></td><td><span class="code">{abbreviate:true}</span></td><td><span class="output">1.5k</span></td></tr>
+        <tr><td><span class="code">2300000</span></td><td><span class="code">{abbreviate:true}</span></td><td><span class="output">2.3M</span></td></tr>
+        <tr><td><span class="code">92.3</span></td><td><span class="code">{percent:true,decimals:1}</span></td><td><span class="output">92.3%</span></td></tr>
+        <tr><td><span class="code">1200</span></td><td><span class="code">{prefix:'$',abbreviate:true}</span></td><td><span class="output">$1.2k</span></td></tr>
+        <tr><td><span class="code">42.5678</span></td><td><span class="code">{decimals:2}</span></td><td><span class="output">42.57</span></td></tr>
+        <tr><td><span class="code">0.5</span></td><td><span class="code">{suffix:'pts'}</span></td><td><span class="output">0.5 pts</span></td></tr>
+        <tr><td><span class="code">3000000</span></td><td><span class="code">{abbreviate:true,prefix:'$'}</span></td><td><span class="output">$3M</span></td></tr>
+        <tr><td><span class="code">Infinity</span></td><td><span class="code">{}</span></td><td><span class="dash">—</span></td></tr>
+        <tr><td><span class="code">NaN</span></td><td><span class="code">{}</span></td><td><span class="dash">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

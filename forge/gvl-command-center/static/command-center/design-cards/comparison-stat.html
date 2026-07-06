@@ -1,0 +1,203 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComparisonStat · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:16px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  /* ComparisonStat card */
+  .cs-card{border-radius:12px;padding:14px 16px}
+  .pane--light .cs-card{background:#f8f9fa;border:1px solid #dfe1e6}
+  .pane--dark .cs-card{background:#22272b;border:1px solid #2c333a}
+  .cs-value{font-size:28px;font-weight:800;line-height:1.1}
+  .pane--light .cs-value{color:#172b4d}
+  .pane--dark .cs-value{color:#c7d1db}
+  .cs-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+  .pane--light .cs-label{color:#626f86}
+  .pane--dark .cs-label{color:#8c9bab}
+  .cs-sub{font-size:11px;margin-top:2px}
+  .pane--light .cs-sub{color:#626f86}
+  .pane--dark .cs-sub{color:#8c9bab}
+  .cs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .cs-chip{font-size:12px;font-weight:700;display:inline-flex;align-items:baseline;gap:3px}
+  .cs-chip-kind{font-size:11px;font-weight:400}
+  .pane--light .cs-chip-kind{color:#626f86}
+  .pane--dark .cs-chip-kind{color:#8c9bab}
+  /* intent colours */
+  .success-l{color:#22a06b}
+  .danger-l {color:#c9372c}
+  .neutral-l{color:#626f86}
+  .success-d{color:#4bce97}
+  .danger-d {color:#f87168}
+  .neutral-d{color:#8c9bab}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark .variant-name{color:#8c9bab}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>ComparisonStat</span>
+  5.3 · Big value + comparison chips (vs target / prev / baseline) with goodWhen direction awareness
+</div>
+<div class="panes">
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div>
+      <div class="variant-name">vs target · up is good → increase = success</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Defects resolved</div>
+        <div class="cs-sub">This sprint</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-l">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+8.8%
+            <span class="cs-chip-kind">vs target</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">vs prev · down is bad → decrease = danger</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Stories completed</div>
+        <div class="cs-chips">
+          <span class="cs-chip danger-l">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−8.4%
+            <span class="cs-chip-kind">vs prev</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">vs baseline · goodWhen:'lower' → decrease = success (down-is-good)</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Cycle time (days)</div>
+        <div class="cs-sub">goodWhen: 'lower'</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-l">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−13.0%
+            <span class="cs-chip-kind">vs baseline</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">All three comparisons · mixed signals</div>
+      <div class="cs-card">
+        <div class="cs-value">1.5k</div>
+        <div class="cs-label">Throughput</div>
+        <div class="cs-sub">Tasks · last 30 days</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-l">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+12.3%
+            <span class="cs-chip-kind">vs target</span>
+          </span>
+          <span class="cs-chip danger-l">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−4.1%
+            <span class="cs-chip-kind">vs prev</span>
+          </span>
+          <span class="cs-chip success-l">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+27.5%
+            <span class="cs-chip-kind">vs baseline</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div>
+      <div class="variant-name">vs target · up is good → increase = success</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Defects resolved</div>
+        <div class="cs-sub">This sprint</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-d">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+8.8%
+            <span class="cs-chip-kind">vs target</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">vs prev · down is bad → decrease = danger</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Stories completed</div>
+        <div class="cs-chips">
+          <span class="cs-chip danger-d">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−8.4%
+            <span class="cs-chip-kind">vs prev</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">vs baseline · goodWhen:'lower' → decrease = success (down-is-good)</div>
+      <div class="cs-card">
+        <div class="cs-value">87</div>
+        <div class="cs-label">Cycle time (days)</div>
+        <div class="cs-sub">goodWhen: 'lower'</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-d">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−13.0%
+            <span class="cs-chip-kind">vs baseline</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="variant-name">All three comparisons · mixed signals</div>
+      <div class="cs-card">
+        <div class="cs-value">1.5k</div>
+        <div class="cs-label">Throughput</div>
+        <div class="cs-sub">Tasks · last 30 days</div>
+        <div class="cs-chips">
+          <span class="cs-chip success-d">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+12.3%
+            <span class="cs-chip-kind">vs target</span>
+          </span>
+          <span class="cs-chip danger-d">
+            <span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−4.1%
+            <span class="cs-chip-kind">vs prev</span>
+          </span>
+          <span class="cs-chip success-d">
+            <span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+27.5%
+            <span class="cs-chip-kind">vs baseline</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+node_modules/
+dist/
+dist-gadget/
+.forge/
+*.log
+.worktrees/
+
+# Credentials — never commit
+*access.txt
+scratch_prd.txt
+
+# Local setup dirs (machine-specific, not code)
+DOCUMENTS PROVIDED/
+current setup/
+sandbox setup/
+
+# Agent workspace dirs
+.agent/
+.agents/
+
+# Claude personal overrides — never commit
+.claude/settings.local.json
+
+# Session-ephemeral docs
+docs/superpowers/NEXT-SESSION-*.md
+docs/superpowers/*YOUR-ACTIONS-*.md
+docs/superpowers/backups/
+
+# Python
+**/__pycache__/
+*.pyc
+
+# Playwright runtime (browser profile + screenshots, not code)
+jira-admin-tools/playwright_profile/
+jira-admin-tools/playwright_shots/
+
+# Drafts / generated data dumps
+jira-admin-tools/email_draft.txt
+jira-admin-tools/workspace_summary.txt

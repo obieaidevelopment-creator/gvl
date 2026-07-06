@@ -1,0 +1,98 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .grid{display:grid;grid-template-columns:1fr 1fr}
+  .pane{padding:24px;display:flex;flex-direction:column;gap:20px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;margin-bottom:2px}
+
+  .light{background:#fff;color:#172b4d}
+  .dark{background:#1d2125;color:#c7d1db}
+
+  /* Lozenge base */
+  .loz{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;
+       border-radius:6px;padding:1px 7px;white-space:nowrap}
+
+  /* Light intent colours — coloured text + border from surface.border */
+  .light .loz{border:1px solid #dfe1e6}
+  .light .loz-success{color:#22a06b}
+  .light .loz-warning{color:#a54800}
+  .light .loz-danger {color:#c9372c}
+  .light .loz-neutral {color:#626f86}
+  .light .loz-link   {color:#0c66e4}
+
+  /* Dark intent colours */
+  .dark .loz{border:1px solid #2c333a}
+  .dark .loz-success{color:#4bce97}
+  .dark .loz-warning{color:#f5cd47}
+  .dark .loz-danger {color:#f87168}
+  .dark .loz-neutral {color:#8c9bab}
+  .dark .loz-link   {color:#579dff}
+
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .section{display:flex;flex-direction:column;gap:8px}
+  .section-title{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.45;font-weight:700}
+</style></head><body>
+
+<div class="grid">
+
+  <!-- LIGHT -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+
+    <div class="section">
+      <div class="section-title">Status intents</div>
+      <div class="row">
+        <span class="loz loz-success">On Track</span>
+        <span class="loz loz-warning">At Risk</span>
+        <span class="loz loz-danger">Slipped</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Utility intents</div>
+      <div class="row">
+        <span class="loz loz-neutral">Neutral</span>
+        <span class="loz loz-link">In Progress</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">In context (DataList row)</div>
+      <div style="border:1px solid #dfe1e6;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px">
+        <span><span style="color:#0c66e4;font-weight:600;margin-right:4px">UGVL-42</span>Auth module hardening</span>
+        <span class="loz loz-warning">At Risk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+
+    <div class="section">
+      <div class="section-title">Status intents</div>
+      <div class="row">
+        <span class="loz loz-success">On Track</span>
+        <span class="loz loz-warning">At Risk</span>
+        <span class="loz loz-danger">Slipped</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Utility intents</div>
+      <div class="row">
+        <span class="loz loz-neutral">Neutral</span>
+        <span class="loz loz-link">In Progress</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">In context (DataList row)</div>
+      <div style="border:1px solid #2c333a;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px">
+        <span><span style="color:#579dff;font-weight:600;margin-right:4px">UGVL-42</span>Auth module hardening</span>
+        <span class="loz loz-warning">At Risk</span>
+      </div>
+    </div>
+  </div>
+
+</div></body></html>

@@ -1,0 +1,127 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .grid{display:grid;grid-template-columns:1fr 1fr}
+  .pane{padding:20px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;margin-bottom:12px}
+
+  .light{background:#fff;color:#172b4d}
+  .dark{background:#1d2125;color:#c7d1db}
+
+  .card{border-radius:12px;padding:16px}
+  .light .card{background:#fff;border:1px solid #dfe1e6}
+  .dark  .card{background:#1d2125;border:1px solid #2c333a}
+
+  .card-title{margin:0 0 12px;font-size:14px;font-weight:600}
+  .light .card-title{color:#172b4d}
+  .dark  .card-title{color:#c7d1db}
+
+  ul{list-style:none;margin:0;padding:0}
+  li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:12.5px}
+  .light li{border-bottom:1px solid #dfe1e6;color:#172b4d}
+  .dark  li{border-bottom:1px solid #2c333a;color:#c7d1db}
+  li:last-child{border-bottom:none}
+
+  .item-right{display:flex;gap:8px;align-items:center}
+  .secondary{font-variant-numeric:tabular-nums;font-size:12px}
+  .light .secondary{color:#626f86}
+  .dark  .secondary{color:#8c9bab}
+
+  /* Key link */
+  .key-link{font-weight:600;text-decoration:none;margin-right:4px}
+  .light .key-link{color:#0c66e4}
+  .dark  .key-link{color:#579dff}
+
+  /* Badges */
+  .badge{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;border-radius:4px;padding:1px 6px;white-space:nowrap}
+  /* success */
+  .badge-success{background:#dcfce7;color:#1f883d}
+  .dark .badge-success{background:#1a3d2b;color:#4bce97}
+  /* warning / amber */
+  .badge-warning{background:#fff7e6;color:#a54800}
+  .dark .badge-warning{background:#3a2800;color:#f5cd47}
+  /* danger */
+  .badge-danger{background:#ffe9e9;color:#c9372c}
+  .dark .badge-danger{background:#3d1c1c;color:#f87168}
+  /* neutral */
+  .badge-neutral{background:#f7f8f9;color:#626f86;border:1px solid #dfe1e6}
+  .dark .badge-neutral{background:#22272b;color:#8c9bab;border:1px solid #2c333a}
+</style></head><body>
+
+<div class="grid">
+
+  <!-- LIGHT -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+    <div class="card">
+      <h3 class="card-title">Overdue Items</h3>
+      <ul>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-1</a>Fix login redirect on SSO callback
+          </span>
+          <span class="item-right">
+            <span class="secondary">46h est</span>
+            <span class="badge badge-warning">+5d</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-7</a>Sync CCB approval gate to SOC2 controls
+          </span>
+          <span class="item-right">
+            <span class="secondary">12h est</span>
+            <span class="badge badge-danger">+12d</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-14</a>Migrate Forge app to v2 manifest
+          </span>
+          <span class="item-right">
+            <span class="secondary">8h est</span>
+            <span class="badge badge-success">On time</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+    <div class="card">
+      <h3 class="card-title">Overdue Items</h3>
+      <ul>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-1</a>Fix login redirect on SSO callback
+          </span>
+          <span class="item-right">
+            <span class="secondary">46h est</span>
+            <span class="badge badge-warning">+5d</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-7</a>Sync CCB approval gate to SOC2 controls
+          </span>
+          <span class="item-right">
+            <span class="secondary">12h est</span>
+            <span class="badge badge-danger">+12d</span>
+          </span>
+        </li>
+        <li>
+          <span>
+            <a class="key-link" href="#">UGVL-14</a>Migrate Forge app to v2 manifest
+          </span>
+          <span class="item-right">
+            <span class="secondary">8h est</span>
+            <span class="badge badge-success">On time</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div></body></html>

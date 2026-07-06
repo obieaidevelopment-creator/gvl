@@ -1,0 +1,158 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaceStatus · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:24px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  /* Status row */
+  .status-row{display:flex;align-items:center;gap:16px;padding:10px 0}
+  .status-row+.status-row{border-top:1px solid}
+  .pane--light .status-row+.status-row{border-color:#dfe1e6}
+  .pane--dark  .status-row+.status-row{border-color:#2c333a}
+  /* Badge: dot + lozenge */
+  .badge-wrap{display:inline-flex;align-items:center;gap:4px}
+  .dot{font-size:10px}
+  .lozenge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:2px 8px;border:1px solid}
+  /* Light */
+  .on-track-l .dot{color:#22a06b}
+  .on-track-l .lozenge{color:#22a06b;border-color:#dfe1e6}
+  .behind-l   .dot{color:#a54800}
+  .behind-l   .lozenge{color:#a54800;border-color:#dfe1e6}
+  .at-risk-l  .dot{color:#c9372c}
+  .at-risk-l  .lozenge{color:#c9372c;border-color:#dfe1e6}
+  /* Dark */
+  .on-track-d .dot{color:#4bce97}
+  .on-track-d .lozenge{color:#4bce97;border-color:#2c333a}
+  .behind-d   .dot{color:#f5cd47}
+  .behind-d   .lozenge{color:#f5cd47;border-color:#2c333a}
+  .at-risk-d  .dot{color:#f87168}
+  .at-risk-d  .lozenge{color:#f87168;border-color:#2c333a}
+  /* Status info */
+  .status-info{display:flex;flex-direction:column;gap:2px}
+  .status-title{font-size:13px;font-weight:700}
+  .pane--light .status-title{color:#172b4d}
+  .pane--dark  .status-title{color:#c7d1db}
+  .status-desc{font-size:11px}
+  .pane--light .status-desc{color:#626f86}
+  .pane--dark  .status-desc{color:#8c9bab}
+  /* Label override row */
+  .override-row{display:flex;align-items:center;gap:10px;padding-top:8px}
+  .override-note{font-size:11px}
+  .pane--light .override-note{color:#626f86}
+  .pane--dark  .override-note{color:#8c9bab}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>PaceStatus</span>
+  5.6 · Lozenge badge for oboard pace — On Track / Behind / At Risk — dot + label, never colour-alone
+</div>
+<div class="panes">
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="status-row">
+      <span class="badge-wrap on-track-l">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">On Track</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">On Track</span>
+        <span class="status-desc">status='on-track' → intent success — within baseline target</span>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="badge-wrap behind-l">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">Behind</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">Behind</span>
+        <span class="status-desc">status='behind' → intent warning — slipped but recoverable</span>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="badge-wrap at-risk-l">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">At Risk</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">At Risk</span>
+        <span class="status-desc">status='at-risk' → intent danger — requires intervention</span>
+      </div>
+    </div>
+
+    <div class="override-row">
+      <span class="badge-wrap on-track-l">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">Shipping Early</span>
+      </span>
+      <span class="override-note">Custom label override: label='Shipping Early'</span>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="status-row">
+      <span class="badge-wrap on-track-d">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">On Track</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">On Track</span>
+        <span class="status-desc">status='on-track' → intent success — within baseline target</span>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="badge-wrap behind-d">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">Behind</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">Behind</span>
+        <span class="status-desc">status='behind' → intent warning — slipped but recoverable</span>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="badge-wrap at-risk-d">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">At Risk</span>
+      </span>
+      <div class="status-info">
+        <span class="status-title">At Risk</span>
+        <span class="status-desc">status='at-risk' → intent danger — requires intervention</span>
+      </div>
+    </div>
+
+    <div class="override-row">
+      <span class="badge-wrap on-track-d">
+        <span class="dot" aria-hidden="true">●</span>
+        <span class="lozenge">Shipping Early</span>
+      </span>
+      <span class="override-note">Custom label override: label='Shipping Early'</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

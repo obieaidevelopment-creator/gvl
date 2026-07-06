@@ -1,0 +1,252 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniBar · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:28px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-block{display:flex;flex-direction:column;gap:8px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+  .mb-row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+  .mb-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .mb-lbl{font-size:10px}
+  .pane--light .mb-lbl{color:#626f86}
+  .pane--dark  .mb-lbl{color:#8c9bab}
+  /* In-context demo: sparkbar embedded in a KPI card */
+  .ks{border-radius:12px;padding:14px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .pane--light .ks{background:#f8f9fa;border:1px solid #dfe1e6}
+  .pane--dark  .ks{background:#22272b;border:1px solid #2c333a}
+  .ks-left{display:flex;flex-direction:column;gap:4px}
+  .ks-val{font-size:28px;font-weight:800;line-height:1}
+  .pane--light .ks-val{color:#172b4d}
+  .pane--dark  .ks-val{color:#c7d1db}
+  .ks-lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .pane--light .ks-lbl{color:#626f86}
+  .pane--dark  .ks-lbl{color:#8c9bab}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>MiniBar</span>
+  5.10 · Inline SVG sparkbar — N rects scaled to max, 1px gaps, intent-coloured
+</div>
+<div class="panes">
+
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Standalone sparkbars · various intents</div>
+      <div class="mb-row">
+
+        <div class="mb-item">
+          <!--
+            data=[4,8,6,10,7,9,5] w=80 h=20 maxVal=10 gap=1 barW=(80-6)/7=10.57
+            bars: h=v/10*20
+          -->
+          <div role="img" aria-label="velocity: 7 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"     y="12" width="10" height="8"  fill="#0c66e4"/>
+              <rect x="11.57" y="4"  width="10" height="16" fill="#0c66e4"/>
+              <rect x="23.14" y="8"  width="10" height="12" fill="#0c66e4"/>
+              <rect x="34.71" y="0"  width="10" height="20" fill="#0c66e4"/>
+              <rect x="46.28" y="6"  width="10" height="14" fill="#0c66e4"/>
+              <rect x="57.85" y="2"  width="10" height="18" fill="#0c66e4"/>
+              <rect x="69.42" y="10" width="10" height="10" fill="#0c66e4"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">link · 7 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <!--
+            data=[2,5,3,8,6,4,7,9] w=80 h=20 maxVal=9 gap=1 barW=(80-7)/8=9.125
+            bars: h=v/9*20
+          -->
+          <div role="img" aria-label="coverage: 8 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"      y="15.56" width="9" height="4.44"  fill="#22a06b"/>
+              <rect x="10.125" y="8.89"  width="9" height="11.11" fill="#22a06b"/>
+              <rect x="20.25"  y="13.33" width="9" height="6.67"  fill="#22a06b"/>
+              <rect x="30.375" y="2.22"  width="9" height="17.78" fill="#22a06b"/>
+              <rect x="40.5"   y="6.67"  width="9" height="13.33" fill="#22a06b"/>
+              <rect x="50.625" y="11.11" width="9" height="8.89"  fill="#22a06b"/>
+              <rect x="60.75"  y="4.44"  width="9" height="15.56" fill="#22a06b"/>
+              <rect x="70.875" y="0"     width="9" height="20"    fill="#22a06b"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">success · 8 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <!-- data=[9,6,8,4,7,3,5] — high→low (danger) -->
+          <div role="img" aria-label="error rate: 7 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"     y="0"  width="10" height="20"   fill="#c9372c"/>
+              <rect x="11.57" y="6"  width="10" height="14"  fill="#c9372c" opacity="0.85"/>
+              <rect x="23.14" y="2"  width="10" height="18"  fill="#c9372c" opacity="0.9"/>
+              <rect x="34.71" y="9"  width="10" height="11"  fill="#c9372c" opacity="0.7"/>
+              <rect x="46.28" y="4"  width="10" height="16"  fill="#c9372c" opacity="0.8"/>
+              <rect x="57.85" y="12" width="10" height="8"   fill="#c9372c" opacity="0.6"/>
+              <rect x="69.42" y="7"  width="10" height="13"  fill="#c9372c" opacity="0.75"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">danger · 7 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <!-- data=[3,5,4,6,5,7,6,8] — warning -->
+          <div role="img" aria-label="incidents: 8 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"      y="12.5" width="9" height="7.5"  fill="#a54800"/>
+              <rect x="10.125" y="7.5"  width="9" height="12.5" fill="#a54800"/>
+              <rect x="20.25"  y="10"   width="9" height="10"   fill="#a54800"/>
+              <rect x="30.375" y="5"    width="9" height="15"   fill="#a54800"/>
+              <rect x="40.5"   y="7.5"  width="9" height="12.5" fill="#a54800"/>
+              <rect x="50.625" y="2.5"  width="9" height="17.5" fill="#a54800"/>
+              <rect x="60.75"  y="5"    width="9" height="15"   fill="#a54800"/>
+              <rect x="70.875" y="0"    width="9" height="20"   fill="#a54800"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">warning · 8 bars</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">In-context · MiniBar embedded in KPI stat card</div>
+      <div class="ks">
+        <div class="ks-left">
+          <div class="ks-val">1.5k</div>
+          <div class="ks-lbl">Throughput</div>
+        </div>
+        <div role="img" aria-label="throughput trend: 7 bars">
+          <svg width="80" height="32" aria-hidden="true">
+            <rect x="0"     y="20"  width="10" height="12" fill="#0c66e4"/>
+            <rect x="11.57" y="10"  width="10" height="22" fill="#0c66e4"/>
+            <rect x="23.14" y="14"  width="10" height="18" fill="#0c66e4"/>
+            <rect x="34.71" y="6"   width="10" height="26" fill="#0c66e4"/>
+            <rect x="46.28" y="10"  width="10" height="22" fill="#0c66e4"/>
+            <rect x="57.85" y="4"   width="10" height="28" fill="#0c66e4"/>
+            <rect x="69.42" y="0"   width="10" height="32" fill="#0c66e4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Standalone sparkbars · various intents</div>
+      <div class="mb-row">
+
+        <div class="mb-item">
+          <div role="img" aria-label="velocity: 7 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"     y="12" width="10" height="8"  fill="#579dff"/>
+              <rect x="11.57" y="4"  width="10" height="16" fill="#579dff"/>
+              <rect x="23.14" y="8"  width="10" height="12" fill="#579dff"/>
+              <rect x="34.71" y="0"  width="10" height="20" fill="#579dff"/>
+              <rect x="46.28" y="6"  width="10" height="14" fill="#579dff"/>
+              <rect x="57.85" y="2"  width="10" height="18" fill="#579dff"/>
+              <rect x="69.42" y="10" width="10" height="10" fill="#579dff"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">link · 7 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <div role="img" aria-label="coverage: 8 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"      y="15.56" width="9" height="4.44"  fill="#4bce97"/>
+              <rect x="10.125" y="8.89"  width="9" height="11.11" fill="#4bce97"/>
+              <rect x="20.25"  y="13.33" width="9" height="6.67"  fill="#4bce97"/>
+              <rect x="30.375" y="2.22"  width="9" height="17.78" fill="#4bce97"/>
+              <rect x="40.5"   y="6.67"  width="9" height="13.33" fill="#4bce97"/>
+              <rect x="50.625" y="11.11" width="9" height="8.89"  fill="#4bce97"/>
+              <rect x="60.75"  y="4.44"  width="9" height="15.56" fill="#4bce97"/>
+              <rect x="70.875" y="0"     width="9" height="20"    fill="#4bce97"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">success · 8 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <div role="img" aria-label="error rate: 7 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"     y="0"  width="10" height="20"   fill="#f87168"/>
+              <rect x="11.57" y="6"  width="10" height="14"  fill="#f87168" opacity="0.85"/>
+              <rect x="23.14" y="2"  width="10" height="18"  fill="#f87168" opacity="0.9"/>
+              <rect x="34.71" y="9"  width="10" height="11"  fill="#f87168" opacity="0.7"/>
+              <rect x="46.28" y="4"  width="10" height="16"  fill="#f87168" opacity="0.8"/>
+              <rect x="57.85" y="12" width="10" height="8"   fill="#f87168" opacity="0.6"/>
+              <rect x="69.42" y="7"  width="10" height="13"  fill="#f87168" opacity="0.75"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">danger · 7 bars</span>
+        </div>
+
+        <div class="mb-item">
+          <div role="img" aria-label="incidents: 8 bars">
+            <svg width="80" height="20" aria-hidden="true">
+              <rect x="0"      y="12.5" width="9" height="7.5"  fill="#f5cd47"/>
+              <rect x="10.125" y="7.5"  width="9" height="12.5" fill="#f5cd47"/>
+              <rect x="20.25"  y="10"   width="9" height="10"   fill="#f5cd47"/>
+              <rect x="30.375" y="5"    width="9" height="15"   fill="#f5cd47"/>
+              <rect x="40.5"   y="7.5"  width="9" height="12.5" fill="#f5cd47"/>
+              <rect x="50.625" y="2.5"  width="9" height="17.5" fill="#f5cd47"/>
+              <rect x="60.75"  y="5"    width="9" height="15"   fill="#f5cd47"/>
+              <rect x="70.875" y="0"    width="9" height="20"   fill="#f5cd47"/>
+            </svg>
+          </div>
+          <span class="mb-lbl">warning · 8 bars</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">In-context · MiniBar embedded in KPI stat card</div>
+      <div class="ks">
+        <div class="ks-left">
+          <div class="ks-val">1.5k</div>
+          <div class="ks-lbl">Throughput</div>
+        </div>
+        <div role="img" aria-label="throughput trend: 7 bars">
+          <svg width="80" height="32" aria-hidden="true">
+            <rect x="0"     y="20"  width="10" height="12" fill="#579dff"/>
+            <rect x="11.57" y="10"  width="10" height="22" fill="#579dff"/>
+            <rect x="23.14" y="14"  width="10" height="18" fill="#579dff"/>
+            <rect x="34.71" y="6"   width="10" height="26" fill="#579dff"/>
+            <rect x="46.28" y="10"  width="10" height="22" fill="#579dff"/>
+            <rect x="57.85" y="4"   width="10" height="28" fill="#579dff"/>
+            <rect x="69.42" y="0"   width="10" height="32" fill="#579dff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

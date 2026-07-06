@@ -1,0 +1,99 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:120px}
+  .pane{padding:20px;display:flex;flex-direction:column;gap:12px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;margin-bottom:4px}
+
+  /* Light theme */
+  .light{background:#fff;color:#172b4d}
+  .light .card{background:#fff;border:1px solid #dfe1e6;border-radius:12px;padding:14px 16px}
+  .light .val{font-size:28px;font-weight:800;line-height:1.1;color:#172b4d}
+  .light .val-success{color:#22a06b}
+  .light .val-danger{color:#c9372c}
+  .light .delta{font-size:12px;font-weight:700}
+  .light .delta-up{color:#22a06b}
+  .light .lbl{color:#626f86;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px}
+  .light .sub{color:#626f86;font-size:11px;margin-top:2px}
+
+  /* Dark theme */
+  .dark{background:#1d2125;color:#c7d1db}
+  .dark .card{background:#1d2125;border:1px solid #2c333a;border-radius:12px;padding:14px 16px}
+  .dark .val{font-size:28px;font-weight:800;line-height:1.1;color:#c7d1db}
+  .dark .val-success{color:#4bce97}
+  .dark .val-danger{color:#f87168}
+  .dark .delta{font-size:12px;font-weight:700}
+  .dark .delta-up{color:#4bce97}
+  .dark .lbl{color:#8c9bab;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px}
+  .dark .sub{color:#8c9bab;font-size:11px;margin-top:2px}
+
+  .val-row{display:flex;align-items:baseline;gap:8px}
+</style></head><body><div class="wrap">
+
+  <!-- Light pane -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+
+    <!-- Primary: success intent with delta -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val val-success">92%</div>
+        <span class="delta delta-up">▲ +3pt</span>
+      </div>
+      <div class="lbl">SOC2 Coverage</div>
+      <div class="sub">46/50</div>
+    </div>
+
+    <!-- Secondary: neutral, no delta -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val">18</div>
+      </div>
+      <div class="lbl">Open Tickets</div>
+      <div class="sub">This sprint</div>
+    </div>
+
+    <!-- Danger intent -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val val-danger">3</div>
+        <span class="delta" style="color:#c9372c">▼ −2</span>
+      </div>
+      <div class="lbl">Slipped Items</div>
+    </div>
+  </div>
+
+  <!-- Dark pane -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+
+    <!-- Primary: success intent with delta -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val val-success">92%</div>
+        <span class="delta delta-up">▲ +3pt</span>
+      </div>
+      <div class="lbl">SOC2 Coverage</div>
+      <div class="sub">46/50</div>
+    </div>
+
+    <!-- Secondary: neutral, no delta -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val">18</div>
+      </div>
+      <div class="lbl">Open Tickets</div>
+      <div class="sub">This sprint</div>
+    </div>
+
+    <!-- Danger intent -->
+    <div class="card">
+      <div class="val-row">
+        <div class="val val-danger">3</div>
+        <span class="delta" style="color:#f87168">▼ −2</span>
+      </div>
+      <div class="lbl">Slipped Items</div>
+    </div>
+  </div>
+
+</div></body></html>

@@ -1,0 +1,201 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BulletChart · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:32px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-block{display:flex;flex-direction:column;gap:8px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+  .bc-readout{font-size:11px;margin-top:4px;display:flex;gap:6px}
+  .pane--light .bc-readout{color:#626f86}
+  .pane--dark  .bc-readout{color:#8c9bab}
+  .bc-val{font-weight:700}
+  .pane--light .bc-val{color:#172b4d}
+  .pane--dark  .bc-val{color:#c7d1db}
+  /* legend */
+  .legend{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .legend-item{display:flex;align-items:center;gap:4px;font-size:10px}
+  .pane--light .legend-item{color:#626f86}
+  .pane--dark  .legend-item{color:#8c9bab}
+  .legend-swatch{width:16px;height:8px;border-radius:2px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>BulletChart</span>
+  5.8 · Horizontal SVG — qualitative range bands + value bar (⅓ height) + target tick
+</div>
+<div class="panes">
+
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Example 1 · value=45, target=60, max=90 · intent=link</div>
+      <!--
+        width=200 height=40 effectiveMax=90
+        xScale(v) = v/90*200
+        valueW = 45/90*200 = 100
+        targetX = 60/90*200 = 133.33
+        barH=13 barY=13
+        Ranges: danger [0→30]: w=66.67   warning [30→60]: x=66.67 w=66.67   success [60→90]: x=133.33 w=66.67
+        Track bg: full width opacity 0.3
+      -->
+      <div role="img" aria-label="Test pass rate: 45, target 60">
+        <svg width="200" height="40" aria-hidden="true">
+          <!-- track -->
+          <rect x="0" y="0" width="200" height="40" fill="#dfe1e6" opacity="0.3"/>
+          <!-- range bands -->
+          <rect x="0"      y="0" width="66.67" height="40" fill="#c9372c" opacity="0.2"/>
+          <rect x="66.67"  y="0" width="66.67" height="40" fill="#a54800" opacity="0.2"/>
+          <rect x="133.33" y="0" width="66.67" height="40" fill="#22a06b" opacity="0.2"/>
+          <!-- value bar -->
+          <rect x="0" y="13" width="100" height="14" fill="#0c66e4"/>
+          <!-- target tick -->
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#172b4d" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">45</span>
+          <span>/ Test pass rate · target</span>
+          <span class="bc-val">60</span>
+          <span>/ max 90</span>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#c9372c;opacity:.5"></span>0–30 danger</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#a54800;opacity:.5"></span>30–60 warning</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#22a06b;opacity:.5"></span>60–90 success</div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Example 2 · value=72, target=65, max=97.5 · exceeds target · intent=success</div>
+      <!--
+        valueW = 72/97.5*200 = 147.69
+        targetX = 65/97.5*200 = 133.33
+        Ranges: danger [0→40]: w=82.05   warning [40→65]: x=82.05 w=51.28   success [65→97.5]: x=133.33 w=66.67
+      -->
+      <div role="img" aria-label="Velocity: 72, target 65">
+        <svg width="200" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="200" height="40" fill="#dfe1e6" opacity="0.3"/>
+          <rect x="0"      y="0" width="82.05" height="40" fill="#c9372c" opacity="0.2"/>
+          <rect x="82.05"  y="0" width="51.28" height="40" fill="#a54800" opacity="0.2"/>
+          <rect x="133.33" y="0" width="66.67" height="40" fill="#22a06b" opacity="0.2"/>
+          <rect x="0" y="13" width="147.69" height="14" fill="#22a06b"/>
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#172b4d" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">72</span>
+          <span>/ Velocity · target</span>
+          <span class="bc-val">65</span>
+          <span>· exceeds by +10.8 %</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">No ranges · value=30, target=50, max=75 · warning</div>
+      <!--
+        valueW = 30/75*200 = 80   targetX = 50/75*200 = 133.33
+      -->
+      <div role="img" aria-label="Bugs closed: 30, target 50">
+        <svg width="200" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="200" height="40" fill="#dfe1e6" opacity="0.3"/>
+          <rect x="0" y="13" width="80" height="14" fill="#a54800"/>
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#172b4d" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">30</span>
+          <span>/ Bugs closed · target</span>
+          <span class="bc-val">50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Example 1 · value=45, target=60, max=90 · intent=link</div>
+      <div role="img" aria-label="Test pass rate: 45, target 60">
+        <svg width="200" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="200" height="40" fill="#2c333a" opacity="0.5"/>
+          <rect x="0"      y="0" width="66.67" height="40" fill="#f87168" opacity="0.2"/>
+          <rect x="66.67"  y="0" width="66.67" height="40" fill="#f5cd47" opacity="0.2"/>
+          <rect x="133.33" y="0" width="66.67" height="40" fill="#4bce97" opacity="0.2"/>
+          <rect x="0" y="13" width="100" height="14" fill="#579dff"/>
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#c7d1db" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">45</span>
+          <span>/ Test pass rate · target</span>
+          <span class="bc-val">60</span>
+          <span>/ max 90</span>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#f87168;opacity:.5"></span>0–30 danger</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#f5cd47;opacity:.5"></span>30–60 warning</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#4bce97;opacity:.5"></span>60–90 success</div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Example 2 · value=72, target=65, max=97.5 · exceeds target · intent=success</div>
+      <div role="img" aria-label="Velocity: 72, target 65">
+        <svg width="200" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="200" height="40" fill="#2c333a" opacity="0.5"/>
+          <rect x="0"      y="0" width="82.05" height="40" fill="#f87168" opacity="0.2"/>
+          <rect x="82.05"  y="0" width="51.28" height="40" fill="#f5cd47" opacity="0.2"/>
+          <rect x="133.33" y="0" width="66.67" height="40" fill="#4bce97" opacity="0.2"/>
+          <rect x="0" y="13" width="147.69" height="14" fill="#4bce97"/>
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#c7d1db" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">72</span>
+          <span>/ Velocity · target</span>
+          <span class="bc-val">65</span>
+          <span>· exceeds by +10.8 %</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">No ranges · value=30, target=50, max=75 · warning</div>
+      <div role="img" aria-label="Bugs closed: 30, target 50">
+        <svg width="200" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="200" height="40" fill="#2c333a" opacity="0.5"/>
+          <rect x="0" y="13" width="80" height="14" fill="#f5cd47"/>
+          <line x1="133.33" y1="0" x2="133.33" y2="40" stroke="#c7d1db" stroke-width="2"/>
+        </svg>
+        <div class="bc-readout">
+          <span class="bc-val">30</span>
+          <span>/ Bugs closed · target</span>
+          <span class="bc-val">50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

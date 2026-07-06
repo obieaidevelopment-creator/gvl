@@ -1,0 +1,29 @@
+{
+  "name": "command-center-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:gadget": "vite build --config vite.gadget.config.js",
+    "gallery": "vite --config vite.gallery.config.js",
+    "build:gallery": "vite build --config vite.gallery.config.js --outDir dist-gallery",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@atlaskit/tokens": "^15.1.0",
+    "@forge/bridge": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "vite": "^5.4.11",
+    "vitest": "^3.2.6"
+  }
+}

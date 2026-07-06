@@ -1,0 +1,258 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrendSparkline · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:28px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-block{display:flex;flex-direction:column;gap:8px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+  .spark-row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .spark-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .spark-item-label{font-size:10px}
+  .pane--light .spark-item-label{color:#626f86}
+  .pane--dark  .spark-item-label{color:#8c9bab}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>TrendSparkline</span>
+  5.6 · Inline SVG sparkline — line / area / bar variants, intent-coloured
+</div>
+<div class="panes">
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Line · intent=link (up-trend)</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <div role="img" aria-label="velocity: 10 points, up">
+            <!-- data=[3,7,5,9,6,8,12,10,11,14] w=120 h=32 min=3 max=14 range=11 -->
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,32 13.33,20.36 26.67,26.18 40,14.55 53.33,23.27 66.67,17.45 80,5.82 93.33,11.64 106.67,8.73 120,0"
+                fill="none" stroke="#0c66e4" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (up)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="defect rate: 8 points, down">
+            <!-- data=[14,11,9,12,8,6,7,4] w=120 h=32 min=4 max=14 range=10 -->
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,0 17.14,9.6 34.29,16 51.43,6.4 68.57,19.2 85.71,25.6 102.86,22.4 120,32"
+                fill="none" stroke="#0c66e4" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Defect rate (down)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="throughput: 6 points, up · success">
+            <!-- data=[5,6,8,7,10,12] w=120 h=32 min=5 max=12 range=7 -->
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,32 24,27.43 48,18.29 72,22.86 96,9.14 120,0"
+                fill="none" stroke="#22a06b" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Throughput (success)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Area · filled polygon to baseline (opacity 0.4)</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <div role="img" aria-label="velocity: 10 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,32 13.33,20.36 26.67,26.18 40,14.55 53.33,23.27 66.67,17.45 80,5.82 93.33,11.64 106.67,8.73 120,0 120,32 0,32"
+                fill="#0c66e4" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (link)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="throughput: 6 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,32 24,27.43 48,18.29 72,22.86 96,9.14 120,0 120,32 0,32"
+                fill="#22a06b" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Throughput (success)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="errors: 8 points, down">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,0 17.14,9.6 34.29,16 51.43,6.4 68.57,19.2 85.71,25.6 102.86,22.4 120,32 120,32 0,32"
+                fill="#c9372c" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Error rate (danger)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Bar · sparkbars scaled min→max</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <!-- data=[3,7,5,9,6,8,12,10,11,14] barW≈11.1 gap=1 -->
+          <div role="img" aria-label="velocity: 10 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <rect x="0"    y="31" width="11" height="1"    fill="#0c66e4"/>
+              <rect x="12"   y="20.36" width="11" height="11.64" fill="#0c66e4"/>
+              <rect x="24"   y="26.18" width="11" height="5.82"  fill="#0c66e4"/>
+              <rect x="36"   y="14.55" width="11" height="17.45" fill="#0c66e4"/>
+              <rect x="48"   y="23.27" width="11" height="8.73"  fill="#0c66e4"/>
+              <rect x="60"   y="17.45" width="11" height="14.55" fill="#0c66e4"/>
+              <rect x="72"   y="5.82"  width="11" height="26.18" fill="#0c66e4"/>
+              <rect x="84"   y="11.64" width="11" height="20.36" fill="#0c66e4"/>
+              <rect x="96"   y="8.73"  width="11" height="23.27" fill="#0c66e4"/>
+              <rect x="108"  y="0"     width="11" height="32"    fill="#0c66e4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (link)</span>
+        </div>
+        <div class="spark-item">
+          <!-- success bars, slightly different data -->
+          <div role="img" aria-label="coverage: 6 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <rect x="0"  y="22.86" width="19" height="9.14"  fill="#22a06b"/>
+              <rect x="20" y="18.29" width="19" height="13.71" fill="#22a06b"/>
+              <rect x="40" y="9.14"  width="19" height="22.86" fill="#22a06b"/>
+              <rect x="60" y="13.71" width="19" height="18.29" fill="#22a06b"/>
+              <rect x="80" y="4.57"  width="19" height="27.43" fill="#22a06b"/>
+              <rect x="100" y="0"   width="19" height="32"    fill="#22a06b"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Coverage (success)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Line · intent=link (up-trend)</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <div role="img" aria-label="velocity: 10 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,32 13.33,20.36 26.67,26.18 40,14.55 53.33,23.27 66.67,17.45 80,5.82 93.33,11.64 106.67,8.73 120,0"
+                fill="none" stroke="#579dff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (up)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="defect rate: 8 points, down">
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,0 17.14,9.6 34.29,16 51.43,6.4 68.57,19.2 85.71,25.6 102.86,22.4 120,32"
+                fill="none" stroke="#579dff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Defect rate (down)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="throughput: 6 points, up · success">
+            <svg width="120" height="32" aria-hidden="true">
+              <polyline points="0,32 24,27.43 48,18.29 72,22.86 96,9.14 120,0"
+                fill="none" stroke="#4bce97" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Throughput (success)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Area · filled polygon to baseline (opacity 0.4)</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <div role="img" aria-label="velocity: 10 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,32 13.33,20.36 26.67,26.18 40,14.55 53.33,23.27 66.67,17.45 80,5.82 93.33,11.64 106.67,8.73 120,0 120,32 0,32"
+                fill="#579dff" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (link)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="throughput: 6 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,32 24,27.43 48,18.29 72,22.86 96,9.14 120,0 120,32 0,32"
+                fill="#4bce97" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Throughput (success)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="errors: 8 points, down">
+            <svg width="120" height="32" aria-hidden="true">
+              <polygon points="0,0 17.14,9.6 34.29,16 51.43,6.4 68.57,19.2 85.71,25.6 102.86,22.4 120,32 120,32 0,32"
+                fill="#f87168" opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Error rate (danger)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Bar · sparkbars scaled min→max</div>
+      <div class="spark-row">
+        <div class="spark-item">
+          <div role="img" aria-label="velocity: 10 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <rect x="0"   y="31"    width="11" height="1"     fill="#579dff"/>
+              <rect x="12"  y="20.36" width="11" height="11.64" fill="#579dff"/>
+              <rect x="24"  y="26.18" width="11" height="5.82"  fill="#579dff"/>
+              <rect x="36"  y="14.55" width="11" height="17.45" fill="#579dff"/>
+              <rect x="48"  y="23.27" width="11" height="8.73"  fill="#579dff"/>
+              <rect x="60"  y="17.45" width="11" height="14.55" fill="#579dff"/>
+              <rect x="72"  y="5.82"  width="11" height="26.18" fill="#579dff"/>
+              <rect x="84"  y="11.64" width="11" height="20.36" fill="#579dff"/>
+              <rect x="96"  y="8.73"  width="11" height="23.27" fill="#579dff"/>
+              <rect x="108" y="0"     width="11" height="32"    fill="#579dff"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Velocity (link)</span>
+        </div>
+        <div class="spark-item">
+          <div role="img" aria-label="coverage: 6 points, up">
+            <svg width="120" height="32" aria-hidden="true">
+              <rect x="0"   y="22.86" width="19" height="9.14"  fill="#4bce97"/>
+              <rect x="20"  y="18.29" width="19" height="13.71" fill="#4bce97"/>
+              <rect x="40"  y="9.14"  width="19" height="22.86" fill="#4bce97"/>
+              <rect x="60"  y="13.71" width="19" height="18.29" fill="#4bce97"/>
+              <rect x="80"  y="4.57"  width="19" height="27.43" fill="#4bce97"/>
+              <rect x="100" y="0"     width="19" height="32"    fill="#4bce97"/>
+            </svg>
+          </div>
+          <span class="spark-item-label">Coverage (success)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

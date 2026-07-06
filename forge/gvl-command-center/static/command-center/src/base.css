@@ -1,0 +1,18 @@
+/* Static ADS light-theme custom properties FIRST (token() var(--ds-*) refs depend on them;
+ * setGlobalTheme does not inject them inside the Forge Custom UI iframe). */
+@import './ads-theme-light.css';
+
+/* Light base for the Command Center (ADS light theme).
+ * Colour is NOT set here — the page-ground background is applied via
+ * token('elevation.surface.sunken') in the JS entry points (main.jsx,
+ * gadgets/main.jsx). This file carries only the structural reset and the
+ * authentic Jira system-font stack. Imported by BOTH entries. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

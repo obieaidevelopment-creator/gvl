@@ -1,0 +1,263 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GaugeTile · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:28px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-row{display:flex;gap:24px;flex-wrap:wrap}
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+  .gauge-center{text-align:center;margin-top:-14px}
+  .gauge-val{font-size:20px;font-weight:800}
+  .gauge-sub{font-size:11px;margin-top:1px}
+  .pane--light .gauge-sub{color:#626f86}
+  .pane--dark  .gauge-sub{color:#8c9bab}
+  .variant-block{display:flex;flex-direction:column;gap:8px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+  /* legend */
+  .legend{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .legend-item{display:flex;align-items:center;gap:4px;font-size:10px}
+  .pane--light .legend-item{color:#626f86}
+  .pane--dark  .legend-item{color:#8c9bab}
+  .legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>GaugeTile</span>
+  5.7 · Custom SVG arc gauge — halfDonut / radial / needle · RAG zone segments · target tick · value marker
+</div>
+<div class="panes">
+
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <!-- Row 1: halfDonut simple + halfDonut zones -->
+    <div class="variant-row">
+      <div class="variant-block">
+        <div class="variant-name">halfDonut · 75 % · link (simple)</div>
+        <div class="gauge-wrap" role="img" aria-label="Coverage: 75 of 100">
+          <!--
+            halfDonut: cx=80 cy=90 r=60 strokeW=10 start=180° end=0° span=180°
+            Track:  M 20 90 A 60 60 0 0 1 140 90
+            Fill 75% (angle=45°): end=(122.43,47.57)  M 20 90 A 60 60 0 0 1 122.43 47.57
+            Target 80% (angle=36°):
+              inner r-7=53: (122.88,58.85)  outer r+7=67: (134.20,50.62)
+          -->
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#dfe1e6" stroke-width="10"/>
+            <path d="M 20 90 A 60 60 0 0 1 122.43 47.57" fill="none" stroke="#0c66e4" stroke-width="10" stroke-linecap="round"/>
+            <line x1="122.88" y1="58.85" x2="134.20" y2="50.62" stroke="#172b4d" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#0c66e4">75</div>
+            <div class="gauge-sub">Coverage · target 80</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">halfDonut · RAG zones · 65 % + target 80 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Quality score: 65 of 100">
+          <!--
+            Zones (danger 0-30, warning 30-70, success 70-100):
+            Zone 1 danger (180°→126°): end=(44.73,41.46)
+            Zone 2 warning (126°→54°): end=(115.27,41.46)
+            Zone 3 success (54°→0°):   end=(140,90)
+            Value marker 65% (angle=63°):
+              inner r-7=53: (104.06,42.78)  outer r+7=67: (110.42,30.30)
+            Target 80% (angle=36°):
+              inner r-7=53: (122.88,58.85)  outer r+7=67: (134.20,50.62)
+          -->
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 44.73 41.46"   fill="none" stroke="#c9372c" stroke-width="10"/>
+            <path d="M 44.73 41.46 A 60 60 0 0 1 115.27 41.46" fill="none" stroke="#a54800" stroke-width="10"/>
+            <path d="M 115.27 41.46 A 60 60 0 0 1 140 90"  fill="none" stroke="#22a06b" stroke-width="10"/>
+            <!-- value marker tick -->
+            <line x1="104.06" y1="42.78" x2="110.42" y2="30.30" stroke="#172b4d" stroke-width="2.5"/>
+            <!-- target tick -->
+            <line x1="122.88" y1="58.85" x2="134.20" y2="50.62" stroke="#172b4d" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#a54800">65</div>
+            <div class="gauge-sub">Quality · target 80</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#c9372c"></span>0–30 danger</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a54800"></span>30–70 warning</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#22a06b"></span>70–100 success</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: radial with zones + needle -->
+    <div class="variant-row">
+      <div class="variant-block">
+        <div class="variant-name">Radial · 270° ring · RAG zones · 60 % + target 75 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Throughput: 60 of 100">
+          <!--
+            radial: cx=70 cy=70 r=52 strokeW=10 start=225° end=-45° span=270°
+            Track: M 33.23 106.77 A 52 52 0 1 1 106.77 106.77
+            Zone 1 danger (225°→144°): end=(27.93,39.43)   span=81 largeArc=0
+            Zone 2 warning (144°→36°): end=(112.07,39.43)  span=108 largeArc=0
+            Zone 3 success (36°→-45°): end=(106.77,106.77) span=81 largeArc=0
+            Value marker 60% (angle=63°):
+              inner r-7=45: (90.43,29.90)  outer r+7=59: (96.79,17.43)
+            Target 75% (angle=22.5°):
+              inner r-7=45: (111.58,52.78) outer r+7=59: (124.51,47.42)
+          -->
+          <svg width="140" height="140" aria-hidden="true">
+            <path d="M 33.23 106.77 A 52 52 0 0 1 27.93 39.43"   fill="none" stroke="#c9372c" stroke-width="10"/>
+            <path d="M 27.93 39.43 A 52 52 0 0 1 112.07 39.43"   fill="none" stroke="#a54800" stroke-width="10"/>
+            <path d="M 112.07 39.43 A 52 52 0 0 1 106.77 106.77" fill="none" stroke="#22a06b" stroke-width="10"/>
+            <!-- value marker tick -->
+            <line x1="90.43" y1="29.90" x2="96.79" y2="17.43" stroke="#172b4d" stroke-width="2.5"/>
+            <!-- target tick -->
+            <line x1="111.58" y1="52.78" x2="124.51" y2="47.42" stroke="#172b4d" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center" style="margin-top:-32px">
+            <div class="gauge-val" style="color:#a54800">60</div>
+            <div class="gauge-sub">Throughput · target 75</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#c9372c"></span>0–30</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a54800"></span>30–70</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#22a06b"></span>70–100</div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">Needle · zones + pointer line · 55 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Risk score: 55 of 100">
+          <!--
+            needle = same halfDonut layout (cx=80 cy=90 r=60)
+            Zone arcs identical to halfDonut zones above.
+            Needle 55% (angle=81°): tip r-4=56: cos81°=0.1564 sin81°=0.9877
+              (80+8.76, 90-55.31) = (88.76, 34.69)
+          -->
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 44.73 41.46"    fill="none" stroke="#c9372c" stroke-width="10"/>
+            <path d="M 44.73 41.46 A 60 60 0 0 1 115.27 41.46" fill="none" stroke="#a54800" stroke-width="10"/>
+            <path d="M 115.27 41.46 A 60 60 0 0 1 140 90"   fill="none" stroke="#22a06b" stroke-width="10"/>
+            <!-- needle line -->
+            <line x1="80" y1="90" x2="88.76" y2="34.69" stroke="#0c66e4" stroke-width="2" stroke-linecap="round"/>
+            <!-- needle hub -->
+            <circle cx="80" cy="90" r="4" fill="#0c66e4"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#a54800">55</div>
+            <div class="gauge-sub">Risk score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <!-- Row 1 -->
+    <div class="variant-row">
+      <div class="variant-block">
+        <div class="variant-name">halfDonut · 75 % · link (simple)</div>
+        <div class="gauge-wrap" role="img" aria-label="Coverage: 75 of 100">
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#2c333a" stroke-width="10"/>
+            <path d="M 20 90 A 60 60 0 0 1 122.43 47.57" fill="none" stroke="#579dff" stroke-width="10" stroke-linecap="round"/>
+            <line x1="122.88" y1="58.85" x2="134.20" y2="50.62" stroke="#c7d1db" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#579dff">75</div>
+            <div class="gauge-sub">Coverage · target 80</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">halfDonut · RAG zones · 65 % + target 80 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Quality score: 65 of 100">
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 44.73 41.46"       fill="none" stroke="#f87168" stroke-width="10"/>
+            <path d="M 44.73 41.46 A 60 60 0 0 1 115.27 41.46" fill="none" stroke="#f5cd47" stroke-width="10"/>
+            <path d="M 115.27 41.46 A 60 60 0 0 1 140 90"      fill="none" stroke="#4bce97" stroke-width="10"/>
+            <line x1="104.06" y1="42.78" x2="110.42" y2="30.30" stroke="#c7d1db" stroke-width="2.5"/>
+            <line x1="122.88" y1="58.85" x2="134.20" y2="50.62" stroke="#c7d1db" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#f5cd47">65</div>
+            <div class="gauge-sub">Quality · target 80</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#f87168"></span>0–30</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f5cd47"></span>30–70</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#4bce97"></span>70–100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="variant-row">
+      <div class="variant-block">
+        <div class="variant-name">Radial · 270° ring · RAG zones · 60 % + target 75 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Throughput: 60 of 100">
+          <svg width="140" height="140" aria-hidden="true">
+            <path d="M 33.23 106.77 A 52 52 0 0 1 27.93 39.43"   fill="none" stroke="#f87168" stroke-width="10"/>
+            <path d="M 27.93 39.43 A 52 52 0 0 1 112.07 39.43"   fill="none" stroke="#f5cd47" stroke-width="10"/>
+            <path d="M 112.07 39.43 A 52 52 0 0 1 106.77 106.77" fill="none" stroke="#4bce97" stroke-width="10"/>
+            <line x1="90.43" y1="29.90" x2="96.79" y2="17.43"   stroke="#c7d1db" stroke-width="2.5"/>
+            <line x1="111.58" y1="52.78" x2="124.51" y2="47.42" stroke="#c7d1db" stroke-width="2"/>
+          </svg>
+          <div class="gauge-center" style="margin-top:-32px">
+            <div class="gauge-val" style="color:#f5cd47">60</div>
+            <div class="gauge-sub">Throughput · target 75</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#f87168"></span>0–30</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f5cd47"></span>30–70</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#4bce97"></span>70–100</div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">Needle · zones + pointer line · 55 %</div>
+        <div class="gauge-wrap" role="img" aria-label="Risk score: 55 of 100">
+          <svg width="160" height="100" aria-hidden="true">
+            <path d="M 20 90 A 60 60 0 0 1 44.73 41.46"    fill="none" stroke="#f87168" stroke-width="10"/>
+            <path d="M 44.73 41.46 A 60 60 0 0 1 115.27 41.46" fill="none" stroke="#f5cd47" stroke-width="10"/>
+            <path d="M 115.27 41.46 A 60 60 0 0 1 140 90"   fill="none" stroke="#4bce97" stroke-width="10"/>
+            <line x1="80" y1="90" x2="88.76" y2="34.69" stroke="#579dff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="80" cy="90" r="4" fill="#579dff"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" style="color:#f5cd47">55</div>
+            <div class="gauge-sub">Risk score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StatGrid · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:20px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  /* StatGrid */
+  .sg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  /* KpiStat card */
+  .ks{border-radius:12px;padding:14px 16px}
+  .pane--light .ks{background:#f8f9fa;border:1px solid #dfe1e6}
+  .pane--dark  .ks{background:#22272b;border:1px solid #2c333a}
+  .ks-top{display:flex;align-items:baseline;gap:8px}
+  .ks-value{font-size:28px;font-weight:800;line-height:1.1}
+  .ks-delta{font-size:12px;font-weight:700}
+  .ks-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+  .pane--light .ks-label{color:#626f86}
+  .pane--dark  .ks-label{color:#8c9bab}
+  .ks-sub{font-size:11px;margin-top:2px}
+  .pane--light .ks-sub{color:#626f86}
+  .pane--dark  .ks-sub{color:#8c9bab}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* intent colours */
+  .c-success-l{color:#22a06b}
+  .c-warning-l{color:#a54800}
+  .c-danger-l {color:#c9372c}
+  .c-neutral-l{color:#626f86}
+  .c-link-l   {color:#0c66e4}
+  .c-success-d{color:#4bce97}
+  .c-warning-d{color:#f5cd47}
+  .c-danger-d {color:#f87168}
+  .c-neutral-d{color:#8c9bab}
+  .c-link-d   {color:#579dff}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>StatGrid</span>
+  5.4 · CSS grid of KpiStat tiles — 2 × 3 sample (columns=3)
+</div>
+<div class="panes">
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+    <div class="variant-name">2 × 3 grid · columns=3</div>
+    <div class="sg-grid">
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-success-l">94</div>
+          <span class="ks-delta c-success-l"><span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+6%</span>
+        </div>
+        <div class="ks-label">On-time delivery</div>
+        <div class="ks-sub">%</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-link-l">1.5k</div>
+        </div>
+        <div class="ks-label">Throughput</div>
+        <div class="ks-sub">Tasks / 30 d</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-warning-l">3.2</div>
+          <span class="ks-delta c-danger-l"><span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−12%</span>
+        </div>
+        <div class="ks-label">Avg cycle time</div>
+        <div class="ks-sub">Days</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-danger-l">18</div>
+        </div>
+        <div class="ks-label">Open blockers</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-success-l">87%</div>
+          <span class="ks-delta c-success-l"><span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+4%</span>
+        </div>
+        <div class="ks-label">Test coverage</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-neutral-l">2.3M</div>
+        </div>
+        <div class="ks-label">Events tracked</div>
+        <div class="ks-sub">This quarter</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+    <div class="variant-name">2 × 3 grid · columns=3</div>
+    <div class="sg-grid">
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-success-d">94</div>
+          <span class="ks-delta c-success-d"><span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+6%</span>
+        </div>
+        <div class="ks-label">On-time delivery</div>
+        <div class="ks-sub">%</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-link-d">1.5k</div>
+        </div>
+        <div class="ks-label">Throughput</div>
+        <div class="ks-sub">Tasks / 30 d</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-warning-d">3.2</div>
+          <span class="ks-delta c-danger-d"><span aria-hidden="true">▼ </span><span class="sr-only">decrease</span>−12%</span>
+        </div>
+        <div class="ks-label">Avg cycle time</div>
+        <div class="ks-sub">Days</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-danger-d">18</div>
+        </div>
+        <div class="ks-label">Open blockers</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-success-d">87%</div>
+          <span class="ks-delta c-success-d"><span aria-hidden="true">▲ </span><span class="sr-only">increase</span>+4%</span>
+        </div>
+        <div class="ks-label">Test coverage</div>
+      </div>
+
+      <div class="ks">
+        <div class="ks-top">
+          <div class="ks-value c-neutral-d">2.3M</div>
+        </div>
+        <div class="ks-label">Events tracked</div>
+        <div class="ks-sub">This quarter</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

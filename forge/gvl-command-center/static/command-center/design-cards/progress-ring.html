@@ -1,0 +1,116 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{display:grid;grid-template-columns:1fr 1fr}
+  .pane{padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;align-self:flex-start}
+
+  .light{background:#fff;color:#172b4d}
+  .dark{background:#1d2125;color:#c7d1db}
+
+  .ring-wrap{position:relative;width:132px;height:132px;flex-shrink:0}
+  .ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .ring-pct{font-size:28px;font-weight:800;line-height:1}
+
+  /* Light colours */
+  .light .ring-pct{color:#22a06b}
+  .light .ring-lbl{font-size:11px;color:#626f86}
+  .light .ring-track{stroke:#dfe1e6}
+  .light .ring-fill-success{stroke:#22a06b}
+  .light .ring-fill-warning{stroke:#a54800}
+  .light .ring-fill-danger{stroke:#c9372c}
+
+  /* Dark colours */
+  .dark .ring-pct{color:#4bce97}
+  .dark .ring-lbl{font-size:11px;color:#8c9bab}
+  .dark .ring-track{stroke:#2c333a}
+  .dark .ring-fill-success{stroke:#4bce97}
+  .dark .ring-fill-warning{stroke:#f5cd47}
+  .dark .ring-fill-danger{stroke:#f87168}
+
+  .ring-caption{font-size:11.5px;text-align:center;max-width:120px}
+  .light .ring-caption{color:#626f86}
+  .dark .ring-caption{color:#8c9bab}
+</style></head><body>
+
+<script>
+  /* inline SVG helper — not React, just string building */
+  function ring(pct, trackClass, fillClass) {
+    const r = 52, c = 2 * Math.PI * r;
+    const dash = (pct / 100) * c;
+    const gap = c - dash;
+    return `<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+      <circle cx="66" cy="66" r="${r}" fill="none" class="${trackClass}" stroke-width="12"/>
+      <circle cx="66" cy="66" r="${r}" fill="none" class="${fillClass}" stroke-width="12"
+        stroke-linecap="round"
+        stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}"
+        transform="rotate(-90 66 66)"/>
+    </svg>`;
+  }
+</script>
+
+<div class="wrap">
+
+  <!-- Light pane -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+
+    <!-- 92% success -->
+    <div>
+      <div class="ring-wrap" id="l1"></div>
+      <div class="ring-caption light">coverage · 92%</div>
+    </div>
+
+    <!-- 61% warning -->
+    <div>
+      <div class="ring-wrap" id="l2"></div>
+      <div class="ring-caption light">velocity · 61%</div>
+    </div>
+
+    <!-- 24% danger -->
+    <div>
+      <div class="ring-wrap" id="l3"></div>
+      <div class="ring-caption light">completion · 24%</div>
+    </div>
+  </div>
+
+  <!-- Dark pane -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+
+    <div>
+      <div class="ring-wrap" id="d1"></div>
+      <div class="ring-caption dark">coverage · 92%</div>
+    </div>
+
+    <div>
+      <div class="ring-wrap" id="d2"></div>
+      <div class="ring-caption dark">velocity · 61%</div>
+    </div>
+
+    <div>
+      <div class="ring-wrap" id="d3"></div>
+      <div class="ring-caption dark">completion · 24%</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function mount(id, pct, trackClass, fillClass, pctClass, lblClass, label) {
+    const el = document.getElementById(id);
+    el.innerHTML = ring(pct, trackClass, fillClass) +
+      `<div class="ring-inner">
+        <div class="ring-pct ${pctClass}">${pct}%</div>
+        <div class="ring-lbl ${lblClass}">${label}</div>
+      </div>`;
+  }
+  mount('l1', 92, 'ring-track', 'ring-fill-success', 'ring-pct', 'ring-lbl', 'coverage');
+  mount('l2', 61, 'ring-track', 'ring-fill-warning', 'ring-pct', 'ring-lbl', 'velocity');
+  mount('l3', 24, 'ring-track', 'ring-fill-danger',  'ring-pct', 'ring-lbl', 'completion');
+  mount('d1', 92, 'ring-track', 'ring-fill-success', 'ring-pct', 'ring-lbl', 'coverage');
+  mount('d2', 61, 'ring-track', 'ring-fill-warning', 'ring-pct', 'ring-lbl', 'velocity');
+  mount('d3', 24, 'ring-track', 'ring-fill-danger',  'ring-pct', 'ring-lbl', 'completion');
+</script>
+
+</body></html>

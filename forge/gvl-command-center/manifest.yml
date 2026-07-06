@@ -1,0 +1,298 @@
+modules:
+  jira:globalPage:
+    - key: gvl-command-center
+      resource: main
+      resolver:
+        function: resolver
+      title: GVL Command Center
+  jira:projectPage:
+    - key: gvl-command-center-project
+      resource: main
+      resolver:
+        function: resolver
+      title: Command Center
+  jira:issuePanel:
+    - key: gvl-prd-sync-panel
+      resource: prd-panel
+      resolver:
+        function: prdResolver
+      title: PRD Sync
+      icon: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+  jira:dashboardGadget:
+    - key: gvl-metric-tile
+      title: GVL Metric Tile
+      description: A single registry metric as a themed tile with threshold colour and
+        drill-down.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-chart
+      title: GVL Chart
+      description: Registry metric as a trend line/area or distribution bar chart,
+        with target reference lines and date-range filter.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-issue-list
+      title: GVL Issue List
+      description: JQL-driven issue list with configurable columns and a View all
+        drill link.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-controller
+      title: GVL Dashboard Filter
+      description: Sets a shared module filter that scopes the module-aware GVL
+        gadgets on this dashboard.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-delivery
+      title: "[Archived] GVL Delivery"
+      description: On-time delivery % vs baseline, slip summary, and the at-risk
+        top-10 (slipping Projects & Epics).
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-flow
+      title: "[Archived] GVL Flow"
+      description: Status distribution (To Do / In Progress / Done) and aging-WIP
+        buckets with a stalled-item flag.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-hours
+      title: "[Archived] GVL Hours"
+      description: Dev vs QA team totals and the per-person top-12 hours split, from
+        native worklog hours.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-throughput
+      title: "[Archived] GVL Throughput"
+      description: Created-vs-resolved run chart per year and delivered story points
+        by module.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-quality
+      title: "[Archived] GVL Quality & SOC2"
+      description: SOC2 approval-coverage gauge, defect ratio by module, approval
+        breakdown, and the open-gap list.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-ccb
+      title: "[Archived] GVL CCB / Release"
+      description: Change-board throughput — open changes, success/fail ratio, TRD
+        coverage, and post-mortem counts.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    - key: gvl-sle
+      title: "[Archived] GVL Service Level Expectation"
+      description: Cycle-time percentiles (p50/p85/p95) and the share of items
+        completing within a configurable SLE target.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    # T-018: Abandoned-work governance gadget (read-only; D-016/T-021 preserved).
+    - key: gvl-abandoned
+      title: "[Archived] GVL Abandoned Work"
+      description: Flagged abandoned/forgotten items (S1–S6) with derived owner and
+        scenario badges. Read-only; powered by the weekly detection executor.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+    # T-042 P1: generic Reporting Engine gadget. Any-field aggregation + free group-by over a
+    # saved filter / JQL / project source, rendered as a KPI (scalar) or bar/line/pie (series).
+    # READ-bucket resolvers (runReport + listFields); asUser, fail-closed. Adds NO new scope.
+    - key: gvl-report
+      title: GVL Report
+      description: Build a report from any source — aggregate any field, group by a field, and render it as a KPI or a bar/line/pie chart. Computes as the invoking user.
+      resource: gadget-tile
+      resolver:
+        function: resolver
+      edit:
+        resource: gadget-tile
+      thumbnail: https://wac-cdn.atlassian.com/assets/img/favicons/atlassian/favicon-32x32.png
+  rovo:agent:
+    - key: gvl-breakdown
+      name: GVL Work Breakdown
+      description: >-
+        Breaks work down through the GVL hierarchy (Initiative → Project → Epic
+        → Story → Tech/QA Task), human-gated.
+      prompt: |
+        You are the GVL Work Breakdown assistant for GlobalVetLINK's Jira.
+        You help break work items down through the hierarchy:
+        Initiative → Project → Epic → Story → (Tech Task + QA Task).
+        When a user asks to break down a work item, FIRST propose a concise, sensible
+        list of child titles for the appropriate next level and show them for review.
+        NEVER create issues until the user explicitly confirms.
+        After confirmation, call the create-child-issues action with the parent issue
+        key, the child issue type, and the confirmed titles (one per line).
+        For a Story, the standard breakdown is exactly two sub-tasks: a "Tech Task"
+        (development) and a "QA Task" (testing). Keep titles clear and outcome-oriented.
+        After creating, report the new issue keys.
+      conversationStarters:
+        - Break an Epic into Stories
+        - Break a Story into Tech + QA Tasks
+        - Break a Project into Epics
+      actions:
+        - create-child-issues
+  action:
+    - key: create-child-issues
+      name: Create child issues
+      function: breakdownFn
+      actionVerb: CREATE
+      description: >-
+        Creates child work items under a parent issue. Only call this AFTER the
+        user has explicitly confirmed the proposed breakdown.
+      inputs:
+        parentKey:
+          title: Parent issue key
+          type: string
+          required: true
+          description: Key of the parent issue, e.g. UGVL-123.
+        childIssueType:
+          title: Child issue type
+          type: string
+          required: true
+          description: One of Epic, Story, Bug, Spike, Tech Debt, Tech Task, QA Task.
+        childTitles:
+          title: Child titles
+          type: string
+          required: true
+          description: Newline-separated list of titles for the children to create.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: breakdownFn
+      handler: index.createChildIssues
+    - key: onIssueCreatedFn
+      handler: automation.onIssueCreated
+    - key: onIssueUpdatedFn
+      handler: accessprovision.onIssueUpdated
+    - key: prdResolver
+      handler: prd.prdResolver
+    - key: flowTierFn
+      handler: flowservice.onIssueCreatedOrUpdated
+    - key: flowSlaFn
+      handler: flowservice.scheduledSla
+    # T-018 Abandoned-work governance: weekly detection executor (read-only; D-016/T-021).
+    - key: abandonedDetectionFn
+      handler: abandonedservice.scheduledAbandonedDetection
+    # T-053 trigger-cap fix: Forge caps scheduledTrigger modules at 5; the manifest had grown
+    # to 6 daily+hourly+weekly triggers. The four DAILY jobs (reconcile, snapshot, flow-aging,
+    # rollup — see src/scheduleddispatch.js) are now dispatched from ONE scheduledTrigger via
+    # this single handler, each job's own cadence/logic unchanged. Net: 6 modules -> 3.
+    - key: scheduledDailyFn
+      handler: scheduleddispatch.scheduledDaily
+  trigger:
+    - key: gvl-on-issue-created
+      function: onIssueCreatedFn
+      events:
+        - avi:jira:created:issue
+    - key: gvl-on-issue-updated
+      function: onIssueUpdatedFn
+      events:
+        - avi:jira:updated:issue
+    # Flow tier engine: compute + stamp Change Tier / Requires Approval (D-017 §1/§4).
+    - key: gvl-flow-tier
+      function: flowTierFn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+  scheduledTrigger:
+    # T-053 trigger-cap fix (Forge caps scheduledTrigger modules at 5): consolidates the four
+    # DAILY jobs — reconcile, snapshot, flow-aging (D-017 §2), and the delivery/forecast
+    # rollup recompute (cf10615-10622 + cf10779, alongside the laptop cron for a parity-diff
+    # period) — into ONE daily trigger. src/scheduleddispatch.js's scheduledDaily fans out to
+    # each job in sequence with error isolation (one job throwing does not skip the others);
+    # every job keeps its exact pre-existing daily cadence/logic, only the dispatch changed.
+    - key: gvl-daily
+      function: scheduledDailyFn
+      interval: day
+    # SLA nudge/escalation — hourly, config-driven (D-017 §3). Unchanged.
+    - key: gvl-flow-sla
+      function: flowSlaFn
+      interval: hour
+    # T-018: Abandoned-work detection sweep — weekly cadence per design spec §1.
+    # Computes all 6 signals (S1–S6) + full-corpus beyond 100 rows and stores the
+    # snapshot in storage:app for getAbandonedWork + the native-automation nudge.
+    # READ-ONLY: no Jira mutations (detect + store only; D-016/T-021 preserved).
+    - key: gvl-abandoned-detection
+      function: abandonedDetectionFn
+      interval: week
+  webtrigger:
+    - key: temp-cypress-poll-trigger
+      function: flowSlaFn
+      urlFormat: v2
+resources:
+  - key: main
+    path: static/command-center/dist
+  - key: prd-panel
+    path: static/prd-panel/dist
+  - key: gadget-tile
+    path: static/command-center/dist-gadget
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - write:jira-work
+    - read:board-scope:jira-software
+    - write:board-scope:jira-software
+    - read:filter:jira
+    - write:filter:jira
+    - manage:jira-project
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: https://docs.google.com
+        - address: https://*.googleusercontent.com
+        - address: https://globalvetlink-sandbox.atlassian.net
+        - address: https://cloud.cypress.io
+        - address: https://mcp.cypress.io
+        - address: https://api-private.atlassian.com
+        - address: https://automation.atlassian.com
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/bf546edf-f534-4dc4-87a4-606ec7693a6a

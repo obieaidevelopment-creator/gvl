@@ -1,0 +1,121 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif}
+  .grid{display:grid;grid-template-columns:1fr 1fr}
+  .pane{padding:20px;display:flex;flex-direction:column;gap:20px}
+  .pane-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.4;margin-bottom:2px}
+
+  .light{background:#fff;color:#172b4d}
+  .dark{background:#1d2125;color:#c7d1db}
+
+  /* State-block wrapper */
+  .state-block{display:flex;flex-direction:column;gap:6px}
+  .state-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.45}
+
+  /* Skeleton */
+  .skeleton{border-radius:6px;opacity:0.4}
+  .light .skeleton{background:#dfe1e6}
+  .dark  .skeleton{background:#2c333a}
+  .skeleton-h16{height:16px}
+  .skeleton-h12{height:12px;width:60%}
+  .skeleton-group{display:flex;flex-direction:column;gap:8px}
+
+  /* Skeleton pulse animation */
+  @keyframes cc-pulse{0%,100%{opacity:.4}50%{opacity:.7}}
+  .skeleton{animation:cc-pulse 1.2s ease-in-out infinite}
+
+  /* EmptyState */
+  .empty-state{font-size:13px;padding:12px 0}
+  .light .empty-state{color:#626f86}
+  .dark  .empty-state{color:#8c9bab}
+
+  /* ErrorState */
+  .error-state{font-size:13px;padding:12px 0;display:flex;align-items:center;gap:8px}
+  .light .error-state{color:#c9372c}
+  .dark  .error-state{color:#f87168}
+
+  .retry-btn{font-size:12px;cursor:pointer;border-radius:6px;padding:2px 8px}
+  .light .retry-btn{color:#172b4d;background:transparent;border:1px solid #dfe1e6}
+  .dark  .retry-btn{color:#c7d1db;background:transparent;border:1px solid #2c333a}
+
+  /* Context card shell for each state */
+  .card{border-radius:12px;padding:16px}
+  .light .card{background:#fff;border:1px solid #dfe1e6}
+  .dark  .card{background:#1d2125;border:1px solid #2c333a}
+</style></head><body>
+
+<div class="grid">
+
+  <!-- LIGHT -->
+  <div class="pane light">
+    <div class="pane-label">Light</div>
+
+    <!-- Skeleton -->
+    <div class="state-block">
+      <div class="state-name">Skeleton</div>
+      <div class="card">
+        <div class="skeleton-group">
+          <div class="skeleton skeleton-h16"></div>
+          <div class="skeleton skeleton-h12"></div>
+          <div class="skeleton skeleton-h16" style="width:80%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="state-block">
+      <div class="state-name">EmptyState</div>
+      <div class="card">
+        <div class="empty-state">No items to display. Try adjusting your filters.</div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div class="state-block">
+      <div class="state-name">ErrorState</div>
+      <div class="card">
+        <div class="error-state">
+          <span>Could not load data. Network timeout.</span>
+          <button class="retry-btn">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane dark">
+    <div class="pane-label">Dark</div>
+
+    <!-- Skeleton -->
+    <div class="state-block">
+      <div class="state-name">Skeleton</div>
+      <div class="card">
+        <div class="skeleton-group">
+          <div class="skeleton skeleton-h16"></div>
+          <div class="skeleton skeleton-h12"></div>
+          <div class="skeleton skeleton-h16" style="width:80%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="state-block">
+      <div class="state-name">EmptyState</div>
+      <div class="card">
+        <div class="empty-state">No items to display. Try adjusting your filters.</div>
+      </div>
+    </div>
+
+    <!-- Error state -->
+    <div class="state-block">
+      <div class="state-name">ErrorState</div>
+      <div class="card">
+        <div class="error-state">
+          <span>Could not load data. Network timeout.</span>
+          <button class="retry-btn">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></body></html>

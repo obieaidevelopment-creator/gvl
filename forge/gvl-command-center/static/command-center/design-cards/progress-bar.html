@@ -1,0 +1,151 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProgressBar · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:24px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-block{display:flex;flex-direction:column;gap:6px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark .variant-name{color:#8c9bab}
+  /* ProgressBar track */
+  .pb-wrap{width:100%;position:relative}
+  .pb-track{position:relative;height:8px;border-radius:4px;overflow:visible}
+  .pane--light .pb-track{background:#dfe1e6}
+  .pane--dark .pb-track{background:#2c333a}
+  .pb-fill{height:100%;border-radius:4px;transition:width .2s}
+  .pb-tick{position:absolute;top:-3px;width:2px;height:14px;transform:translateX(-1px)}
+  .pane--light .pb-tick{background:#172b4d}
+  .pane--dark .pb-tick{background:#c7d1db}
+  .pb-readout{font-size:11px;margin-top:4px;display:flex;justify-content:space-between}
+  .pane--light .pb-readout{color:#626f86}
+  .pane--dark .pb-readout{color:#8c9bab}
+  .pb-readout-val{font-weight:700}
+  .pane--light .pb-readout-val{color:#172b4d}
+  .pane--dark .pb-readout-val{color:#c7d1db}
+  .intent-danger-l  {background:#c9372c}
+  .intent-warning-l {background:#a54800}
+  .intent-success-l {background:#22a06b}
+  .intent-neutral-l {background:#626f86}
+  .intent-danger-d  {background:#f87168}
+  .intent-warning-d {background:#f5cd47}
+  .intent-success-d {background:#4bce97}
+  .intent-neutral-d {background:#8c9bab}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>ProgressBar</span>
+  5.2 · Horizontal track + fill with optional target marker and RAG intent
+</div>
+<div class="panes">
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Low — 18 % · danger</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100" aria-label="Defect rate">
+        <div class="pb-track">
+          <div class="pb-fill intent-danger-l" style="width:18%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">18</span><span>/ 100</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Medium — 55 % · warning · target at 80 %</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Test coverage">
+        <div class="pb-track">
+          <div class="pb-fill intent-warning-l" style="width:55%"></div>
+          <div class="pb-tick" style="left:80%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">55</span><span>/ 100 · target 80</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">High — 90 % · success · target at 70 %</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint velocity">
+        <div class="pb-track">
+          <div class="pb-fill intent-success-l" style="width:90%"></div>
+          <div class="pb-tick" style="left:70%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">90</span><span>/ 100 · target 70</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Mode: remaining — 30 of 80 left · neutral</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="80" aria-label="Remaining capacity">
+        <div class="pb-track">
+          <div class="pb-fill intent-neutral-l" style="width:37.5%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">30 remaining</span><span>/ 80</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="variant-block">
+      <div class="variant-name">Low — 18 % · danger</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100" aria-label="Defect rate">
+        <div class="pb-track">
+          <div class="pb-fill intent-danger-d" style="width:18%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">18</span><span>/ 100</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Medium — 55 % · warning · target at 80 %</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Test coverage">
+        <div class="pb-track">
+          <div class="pb-fill intent-warning-d" style="width:55%"></div>
+          <div class="pb-tick" style="left:80%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">55</span><span>/ 100 · target 80</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">High — 90 % · success · target at 70 %</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint velocity">
+        <div class="pb-track">
+          <div class="pb-fill intent-success-d" style="width:90%"></div>
+          <div class="pb-tick" style="left:70%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">90</span><span>/ 100 · target 70</span></div>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <div class="variant-name">Mode: remaining — 30 of 80 left · neutral</div>
+      <div class="pb-wrap" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="80" aria-label="Remaining capacity">
+        <div class="pb-track">
+          <div class="pb-fill intent-neutral-d" style="width:37.5%"></div>
+        </div>
+        <div class="pb-readout"><span class="pb-readout-val">30 remaining</span><span>/ 80</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

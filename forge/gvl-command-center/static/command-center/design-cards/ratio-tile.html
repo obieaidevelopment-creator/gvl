@@ -1,0 +1,248 @@
+<!-- @dsCard group="KPI Tiles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RatioTile · KPI Tiles</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;min-height:100vh}
+  .card-header{padding:20px 28px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e6c84;background:#f4f5f7;border-bottom:1px solid #dfe1e6}
+  .card-header span{color:#172b4d;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;display:block;margin-bottom:2px}
+  .panes{display:flex;min-height:calc(100vh - 52px)}
+  .pane{flex:1;padding:28px;display:flex;flex-direction:column;gap:32px}
+  .pane--light{background:#fff}
+  .pane--dark{background:#1d2125}
+  .pane-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .pane--light .pane-label{color:#626f86}
+  .pane--dark .pane-label{color:#8c9bab}
+  .pane-label::after{content:'';flex:1;height:1px;background:currentColor;opacity:.25}
+  .variant-block{display:flex;flex-direction:column;gap:8px}
+  .variant-name{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .pane--light .variant-name{color:#626f86}
+  .pane--dark  .variant-name{color:#8c9bab}
+  .rt-wrap{display:inline-flex;flex-direction:column;align-items:center}
+  .rt-donut{position:relative;width:120px;height:120px}
+  .rt-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .rt-pct{font-size:20px;font-weight:800}
+  .rt-metrics{display:flex;gap:20px;margin-top:6px}
+  .rt-metric{text-align:center}
+  .rt-num{font-size:16px;font-weight:700}
+  .rt-lbl{font-size:11px;margin-top:1px}
+  .pane--light .rt-num{color:#172b4d}
+  .pane--dark  .rt-num{color:#c7d1db}
+  .pane--light .rt-num-sub{color:#626f86}
+  .pane--dark  .rt-num-sub{color:#8c9bab}
+  .pane--light .rt-lbl{color:#626f86}
+  .pane--dark  .rt-lbl{color:#8c9bab}
+  .rt-row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="card-header">
+  <span>RatioTile</span>
+  5.9 · SVG donut (dash technique) + centre percentage + value/total numerics with sublabels
+</div>
+<div class="panes">
+
+  <!-- LIGHT -->
+  <div class="pane pane--light">
+    <div class="pane-label">Light mode</div>
+
+    <div class="rt-row">
+      <!--
+        Example 1: 47/80 = 58.75% ≈ 59%
+        r=40 cx=60 cy=60 circumference=2π×40=251.33
+        dash = 0.5875 × 251.33 = 147.66   gap = 251.33-147.66 = 103.67
+      -->
+      <div class="variant-block">
+        <div class="variant-name">47 of 80 · 59% · requirements covered</div>
+        <div class="rt-wrap" role="img" aria-label="Requirements coverage: 47 of 80">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#dfe1e6" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#0c66e4" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="147.66 103.67"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#0c66e4">59%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">47</div>
+              <div class="rt-lbl">covered</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">80</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        Example 2: 23/50 = 46%
+        dash = 0.46 × 251.33 = 115.61   gap = 135.72
+        intent = warning (a54800 / f5cd47)
+      -->
+      <div class="variant-block">
+        <div class="variant-name">23 of 50 · 46% · test cases passing (warning)</div>
+        <div class="rt-wrap" role="img" aria-label="Test cases passing: 23 of 50">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#dfe1e6" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#a54800" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="115.61 135.72"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#a54800">46%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">23</div>
+              <div class="rt-lbl">passing</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">50</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        Example 3: 38/40 = 95%
+        dash = 0.95 × 251.33 = 238.76   gap = 12.57
+        intent = success (22a06b)
+      -->
+      <div class="variant-block">
+        <div class="variant-name">38 of 40 · 95% · deployments passing (success)</div>
+        <div class="rt-wrap" role="img" aria-label="Deployments passing: 38 of 40">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#dfe1e6" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#22a06b" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="238.76 12.57"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#22a06b">95%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">38</div>
+              <div class="rt-lbl">passing</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">40</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="pane pane--dark">
+    <div class="pane-label">Dark mode</div>
+
+    <div class="rt-row">
+      <div class="variant-block">
+        <div class="variant-name">47 of 80 · 59% · requirements covered</div>
+        <div class="rt-wrap" role="img" aria-label="Requirements coverage: 47 of 80">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#2c333a" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#579dff" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="147.66 103.67"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#579dff">59%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">47</div>
+              <div class="rt-lbl">covered</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">80</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">23 of 50 · 46% · test cases passing (warning)</div>
+        <div class="rt-wrap" role="img" aria-label="Test cases passing: 23 of 50">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#2c333a" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#f5cd47" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="115.61 135.72"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#f5cd47">46%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">23</div>
+              <div class="rt-lbl">passing</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">50</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-name">38 of 40 · 95% · deployments passing (success)</div>
+        <div class="rt-wrap" role="img" aria-label="Deployments passing: 38 of 40">
+          <div class="rt-donut">
+            <svg width="120" height="120" aria-hidden="true">
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#2c333a" stroke-width="10"/>
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#4bce97" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="238.76 12.57"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rt-center">
+              <span class="rt-pct" style="color:#4bce97">95%</span>
+            </div>
+          </div>
+          <div class="rt-metrics">
+            <div class="rt-metric">
+              <div class="rt-num">38</div>
+              <div class="rt-lbl">passing</div>
+            </div>
+            <div class="rt-metric">
+              <div class="rt-num rt-num-sub">40</div>
+              <div class="rt-lbl">total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
