@@ -11,7 +11,6 @@ vi.mock('./views/HomeView', () => ({ HomeView: () => <div>Home content</div> }))
 vi.mock('./views/FlagshipDashboardsView', () => ({ FlagshipDashboardsView: () => <div>Flagship Dashboards content</div> }));
 vi.mock('./views/DashboardsView', () => ({ DashboardsView: () => <div>Dashboards content</div> }));
 vi.mock('./views/MetricsView', () => ({ MetricsView: () => <div>Metrics content</div> }));
-vi.mock('./views/AIProvidersView', () => ({ AIProvidersView: () => <div>AI Providers content</div> }));
 vi.mock('./views/RovoAgentsView', () => ({ RovoAgentsView: () => <div>Rovo Agents content</div> }));
 vi.mock('./views/OperationsView', () => ({ OperationsView: () => <div>Operations content</div> }));
 // T-018: mock the AbandonedView so AppFrame nav tests stay isolated
@@ -33,7 +32,8 @@ describe('AppFrame', () => {
     expect(screen.getByText('Custom Dashboards')).toBeInTheDocument();
     expect(screen.getByText('Gadget Catalog')).toBeInTheDocument();
     expect(screen.getByText('Metrics')).toBeInTheDocument();
-    expect(screen.getByText('AI Providers')).toBeInTheDocument();
+    // 'AI Providers' is intentionally not in the nav — AI integration is unbuilt (Phase 4).
+    expect(screen.queryByText('AI Providers')).not.toBeInTheDocument();
     expect(screen.getByText('Rovo Agents')).toBeInTheDocument();
     expect(screen.getByText('Operations')).toBeInTheDocument();
     expect(screen.getByText('Abandoned Work')).toBeInTheDocument();
@@ -124,7 +124,6 @@ describe('AppFrame', () => {
       { label: 'Custom Dashboards', content: 'Custom Dashboards content' },
       { label: 'Gadget Catalog', content: 'Dashboards content' },
       { label: 'Metrics', content: 'Metrics content' },
-      { label: 'AI Providers', content: 'AI Providers content' },
       { label: 'Rovo Agents', content: 'Rovo Agents content' },
       { label: 'Operations', content: 'Operations content' },
       { label: 'Abandoned Work', content: 'Abandoned Work content' },

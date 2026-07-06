@@ -10,6 +10,16 @@ function statusIntent(category) {
   return 'neutral';
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Format a Jira 'YYYY-MM-DD' due date as 'Jul 10' by slicing the ISO parts — no Date object, so
+// no timezone shift can push the day across a boundary. Falls back to the raw value on any
+// unexpected shape.
+function fmtDueDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  if (!m) return String(iso);
+  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}`;
+}
+
 export function IssueListView({ config }) {
   const jql        = config && config.jql;
   const fields     = (config && config.fields) || ['summary', 'status', 'assignee'];
@@ -30,10 +40,24 @@ export function IssueListView({ config }) {
   if (loading) return <GadgetFrame loading />;
   if (error)   return <GadgetFrame error={error} />;
 
-  const showStatus   = fields.includes('status');
-  const showAssignee = fields.includes('assignee');
+  const showStatus     = fields.includes('status');
+  const showAssignee   = fields.includes('assignee');
+  // T-043 F-4b: the CCB/extended columns the backend already returns are now rendered. Each is
+  // surfaced only when selected; they compose into the same secondary meta line as assignee.
+  const showPriority   = fields.includes('priority');
+  const showDueDate    = fields.includes('duedate');
+  const showResolution = fields.includes('resolution');
 
   const items = issues.map(issue => {
+    // Compose the secondary meta line from the selected extended columns. Assignee keeps its
+    // "—" placeholder when selected-but-empty; the others are simply omitted when they have no
+    // value, so a row shows only the fields that actually carry data.
+    const metaParts = [];
+    if (showAssignee)   metaParts.push(issue.assignee || '—');
+    if (showPriority && issue.priority)   metaParts.push(issue.priority);
+    if (showDueDate && issue.duedate)     metaParts.push(`Due ${fmtDueDate(issue.duedate)}`);
+    if (showResolution && issue.resolution) metaParts.push(issue.resolution);
+    const secondary = metaParts.length ? metaParts.join(' · ') : undefined;
     const statusBadge = showStatus && issue.status
       ? <Lozenge key="status" intent={statusIntent(issue.status.category)}>{issue.status.name}</Lozenge>
       : null;
@@ -60,7 +84,7 @@ export function IssueListView({ config }) {
     return {
       key: issue.key,
       primary: `${issue.key}  ${issue.summary}`,
-      secondary: showAssignee ? (issue.assignee || '—') : undefined,
+      secondary,
       badge,
       onDrill: () => router.open(`/browse/${issue.key}`),
     };

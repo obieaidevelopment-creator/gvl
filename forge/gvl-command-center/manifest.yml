@@ -260,10 +260,6 @@ modules:
     - key: gvl-abandoned-detection
       function: abandonedDetectionFn
       interval: week
-  webtrigger:
-    - key: temp-cypress-poll-trigger
-      function: flowSlaFn
-      urlFormat: v2
 resources:
   - key: main
     path: static/command-center/dist

@@ -77,6 +77,31 @@ describe('IssueListView', () => {
     expect(screen.getByText('Bob')).toBeInTheDocument();
   });
 
+  it('renders priority, due date, and resolution in the meta line when selected (T-043 F-4b)', () => {
+    const extended = [
+      { key: 'UGVL-5', summary: 'Ship release',
+        status: { name: 'Done', category: 'done' }, assignee: 'Alice',
+        priority: 'High', duedate: '2026-07-10', resolution: 'Fixed' },
+    ];
+    mockUseIssues.mockReturnValue({ loading: false, issues: extended, total: 1, error: null });
+    render(<IssueListView config={{ jql: 'project = UGVL', fields: ['summary', 'status', 'assignee', 'priority', 'duedate', 'resolution'] }} />);
+    // All three extended values appear on the same secondary line, alongside the assignee.
+    expect(screen.getByText(/Alice · High · Due Jul 10 · Fixed/)).toBeInTheDocument();
+  });
+
+  it('omits an extended column with no value rather than showing a placeholder', () => {
+    const noExtras = [
+      { key: 'UGVL-6', summary: 'Draft spec',
+        status: { name: 'To Do', category: 'new' }, assignee: 'Bob',
+        priority: null, duedate: null, resolution: null },
+    ];
+    mockUseIssues.mockReturnValue({ loading: false, issues: noExtras, total: 1, error: null });
+    render(<IssueListView config={{ jql: 'project = UGVL', fields: ['summary', 'assignee', 'priority', 'duedate', 'resolution'] }} />);
+    // Only the assignee shows — empty priority/duedate/resolution are dropped, no stray separators.
+    expect(screen.getByText('Bob')).toBeInTheDocument();
+    expect(screen.queryByText(/·/)).not.toBeInTheDocument();
+  });
+
   it('"View all" shows total count and calls router.open with encoded JQL', () => {
     mockUseIssues.mockReturnValue({ loading: false, issues: ISSUES, total: 42, error: null });
     render(<IssueListView config={{ jql: 'project = UGVL', fields: ['summary', 'status'] }} />);

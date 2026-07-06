@@ -6,7 +6,9 @@ import { HomeView } from './views/HomeView';
 import { FlagshipDashboardsView } from './views/FlagshipDashboardsView';
 import { DashboardsView } from './views/DashboardsView';
 import { MetricsView } from './views/MetricsView';
-import { AIProvidersView } from './views/AIProvidersView';
+// AIProvidersView is intentionally NOT wired into the nav: AI provider integration is unbuilt
+// (Phase 4), so exposing it under "Configure" implied a capability that doesn't exist. The view
+// component is retained for when Phase 4 lands — re-add the import + NAV_ITEMS/VIEWS entries then.
 import { RovoAgentsView } from './views/RovoAgentsView';
 import { OperationsView } from './views/OperationsView';
 // T-018: Abandoned-work governance console report (read-only, D-016/T-021)
@@ -27,7 +29,6 @@ export const NAV_ITEMS = [
   { id: 'dashboards', label: 'Gadget Catalog', group: 'Monitor' },
   { id: 'metrics', label: 'Metrics', group: 'Monitor' },
   { id: 'abandoned', label: 'Abandoned Work', group: 'Monitor' },
-  { id: 'ai-providers', label: 'AI Providers', group: 'Configure' },
   { id: 'rovo-agents', label: 'Rovo Agents', group: 'Configure' },
   { id: 'operations', label: 'Operations', group: 'Configure' },
 ];
@@ -40,7 +41,6 @@ const VIEWS = {
   'custom-dashboards': CustomDashboardsView,
   dashboards: DashboardsView,
   metrics: MetricsView,
-  'ai-providers': AIProvidersView,
   'rovo-agents': RovoAgentsView,
   operations: OperationsView,
   abandoned: AbandonedView,

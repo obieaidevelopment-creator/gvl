@@ -13,5 +13,16 @@ export default defineConfig({
   build: {
     outDir: '../../dist-gadget',
     emptyOutDir: true,
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        // Same vendor split as the console build — recharts + react cache independently of the
+        // per-gadget app code, which changes far more often than the charting library.
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          recharts: ['recharts'],
+        },
+      },
+    },
   },
 });

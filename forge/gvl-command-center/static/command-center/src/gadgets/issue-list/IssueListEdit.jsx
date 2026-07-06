@@ -3,7 +3,9 @@ import { token } from '@atlaskit/tokens';
 import { view } from '@forge/bridge';
 import { IssueListView } from './IssueListView';
 
-const COLUMN_OPTIONS = ['status', 'assignee', 'priority'];
+const COLUMN_OPTIONS = ['status', 'assignee', 'priority', 'duedate', 'resolution'];
+// Human labels — 'duedate' → 'Due date' rather than the ugly title-cased 'Duedate'.
+const COLUMN_LABELS = { status: 'Status', assignee: 'Assignee', priority: 'Priority', duedate: 'Due date', resolution: 'Resolution' };
 
 // ADS label-above form vocabulary (mockup Exhibit 3). Config, validation and submit are
 // UNCHANGED; this is purely visual.
@@ -66,7 +68,7 @@ export function IssueListEdit({ config, onSubmit }) {
 
       <div>
         <span style={fieldLabel}>Columns</span>
-        <div style={{ display: 'flex', gap: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
           {COLUMN_OPTIONS.map(col => (
             <label key={col} style={checkboxRow}>
               <input
@@ -74,7 +76,7 @@ export function IssueListEdit({ config, onSubmit }) {
                 checked={fields.includes(col)}
                 onChange={() => toggleField(col)}
               />
-              {col.charAt(0).toUpperCase() + col.slice(1)}
+              {COLUMN_LABELS[col] || col}
             </label>
           ))}
         </div>

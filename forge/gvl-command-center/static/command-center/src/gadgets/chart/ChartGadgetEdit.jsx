@@ -3,8 +3,6 @@ import { token } from '@atlaskit/tokens';
 import { invoke, view } from '@forge/bridge';
 import { ChartGadgetView } from './ChartGadgetView';
 
-const MODULES = ['CVI', 'MVL', 'PTF', 'EIA', 'VFD'];
-
 // ADS label-above form vocabulary (mockup Exhibit 3). Config, validation and submit are
 // UNCHANGED; this is purely visual. The "Advanced options" disclosure is the subtle secondary.
 const fieldLabel = { display: 'block', fontSize: 12, fontWeight: 600, color: token('color.text.subtle'), marginBottom: 4 };
@@ -29,7 +27,6 @@ export function ChartGadgetEdit({ config, onSubmit }) {
   const [title,         setTitle]         = useState((config && config.title)        || '');
   const [chartType,     setChartType]     = useState((config && config.chartType)    || 'auto');
   const [dateRange,     setDateRange]     = useState((config && config.dateRange)    || 30);
-  const [moduleFilter,  setModuleFilter]  = useState((config && config.moduleFilter) || []);
   const [showTarget,    setShowTarget]    = useState(config ? config.showTarget !== false : true);
   const [showThresholds, setShowThresholds] = useState(!!(config && config.showThresholds));
   const [showAdvanced,  setShowAdvanced]  = useState(false);
@@ -45,13 +42,10 @@ export function ChartGadgetEdit({ config, onSubmit }) {
   const selectedMetric = metrics && metrics.find(m => m.id === metricId);
   const isScalar = !selectedMetric || selectedMetric.valueShape === 'scalar';
 
-  const toggleModule = (mod) =>
-    setModuleFilter(prev => prev.includes(mod) ? prev.filter(m => m !== mod) : [...prev, mod]);
-
   const save = () => {
     const cfg = {
       metricId, title, chartType, dateRange: Number(dateRange),
-      moduleFilter, showTarget, showThresholds,
+      showTarget, showThresholds,
     };
     if (onSubmit) { onSubmit(cfg); } else { view.submit(cfg); }
   };
@@ -101,17 +95,7 @@ export function ChartGadgetEdit({ config, onSubmit }) {
 
       {showAdvanced && (
         <div style={{ display: 'grid', gap: 12 }}>
-          <div>
-            <span style={fieldLabel}>Module filter (Phase 2 — stored, not yet applied to queries)</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              {MODULES.map(mod => (
-                <label key={mod} style={checkboxRow}>
-                  <input type="checkbox" checked={moduleFilter.includes(mod)} onChange={() => toggleModule(mod)} />
-                  {mod}
-                </label>
-              ))}
-            </div>
-          </div>
+          <span style={fieldLabel}>Scope this chart with the dashboard’s module &amp; date filter (top of the dashboard).</span>
           <label style={checkboxRow}>
             <input type="checkbox" checked={showTarget} onChange={e => setShowTarget(e.target.checked)} />
             Show target line

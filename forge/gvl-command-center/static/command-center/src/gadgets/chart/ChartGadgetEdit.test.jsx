@@ -39,17 +39,16 @@ describe('ChartGadgetEdit', () => {
     invoke.mockResolvedValue(CATALOG);
     render(<ChartGadgetEdit config={{}} />);
     await waitFor(() => screen.getByRole('option', { name: /open ccb changes/i }));
-    expect(screen.queryByText(/module filter/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /show target line/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /advanced options/i }));
-    expect(screen.getByText(/module filter/i)).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: /show target line/i })).toBeInTheDocument();
   });
 
-  it('advanced section contains module filter checkboxes and reference-line toggles', async () => {
+  it('advanced section contains the reference-line toggles', async () => {
     invoke.mockResolvedValue(CATALOG);
     render(<ChartGadgetEdit config={{}} />);
     await waitFor(() => screen.getByRole('option', { name: /open ccb changes/i }));
     fireEvent.click(screen.getByRole('button', { name: /advanced options/i }));
-    expect(screen.getByRole('checkbox', { name: /CVI/i })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: /show target line/i })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: /show threshold bands/i })).toBeInTheDocument();
   });
@@ -71,7 +70,7 @@ describe('ChartGadgetEdit', () => {
     fireEvent.click(screen.getByRole('button', { name: /save/i }));
     expect(submit).toHaveBeenCalledWith({
       metricId: 'ccb-open', title: 'My Chart', chartType: 'area',
-      dateRange: 30, moduleFilter: [], showTarget: true, showThresholds: false,
+      dateRange: 30, showTarget: true, showThresholds: false,
     });
   });
 
@@ -93,7 +92,7 @@ describe('ChartGadgetEdit', () => {
       fireEvent.click(screen.getByRole('button', { name: /save/i }));
       expect(submit).toHaveBeenCalledWith({
         metricId: 'ccb-open', title: '', chartType: 'auto',
-        dateRange: 30, moduleFilter: [], showTarget: true, showThresholds: false,
+        dateRange: 30, showTarget: true, showThresholds: false,
       });
     });
 
@@ -107,7 +106,7 @@ describe('ChartGadgetEdit', () => {
       fireEvent.click(screen.getByRole('button', { name: /apply/i }));
       expect(onSubmit).toHaveBeenCalledWith({
         metricId: 'ccb-open', title: '', chartType: 'auto',
-        dateRange: 30, moduleFilter: [], showTarget: true, showThresholds: false,
+        dateRange: 30, showTarget: true, showThresholds: false,
       });
       expect(submit).not.toHaveBeenCalled();
     });
